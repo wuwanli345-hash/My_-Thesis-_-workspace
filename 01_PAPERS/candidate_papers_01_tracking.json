@@ -1,0 +1,130 @@
+{
+  "sequence_id": "01",
+  "candidate_file": "candidate_papers_01.md",
+  "query": "Xiaohongshu Taiwan familiarity",
+  "last_updated": "2026-10-08 15:07:32",
+  "summary": {
+    "total_candidates": 10,
+    "total_included": 10,
+    "oa_downloaded": 4,
+    "subscription_provided": 3,
+    "subscription_pending": 3
+  },
+  "oa_downloaded_papers": [
+    {
+      "index": 5,
+      "title": "How does the tourist experience affect the conservation of World Heritage Sites via the stimulus‒organism‒response model? Mount Sanqingshan National Park, China",
+      "first_author": "Nian",
+      "year": 2025,
+      "source": "npj Heritage Science",
+      "doi": "https://doi.org/10.1038/s40494-025-01550-z",
+      "pdf_filename": "2025_Nian_How_does_the_tourist_experience_aff.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2025_Nian_How_does_the_tourist_experience_aff.pdf",
+      "file_size_kb": 981.2,
+      "download_time": "2026-10-08 14:39:04"
+    },
+    {
+      "index": 6,
+      "title": "The emerging phenomenon of L2 vlogging on Bilibili: characteristics, engagement, and informal language learning",
+      "first_author": "Zhang",
+      "year": 2023,
+      "source": "El Profesional de la Informacion",
+      "doi": "https://doi.org/10.3145/epi.2023.may.01",
+      "pdf_filename": "2023_Zhang_The_emerging_phenomenon_of_L2_vlogg.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2023_Zhang_The_emerging_phenomenon_of_L2_vlogg.pdf",
+      "file_size_kb": 2467.3,
+      "download_time": "2026-10-08 14:39:10"
+    },
+    {
+      "index": 7,
+      "title": "Exploring the appeal of villainous characters in film-induced tourism: perceived charismatic leadership and justice sensitivity",
+      "first_author": "Yao",
+      "year": 2024,
+      "source": "Humanities and Social Sciences Communications",
+      "doi": "https://doi.org/10.1057/s41599-024-02747-6",
+      "pdf_filename": "2024_Yao_Exploring_the_appeal_of_villainous.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Yao_Exploring_the_appeal_of_villainous.pdf",
+      "file_size_kb": 1486.5,
+      "download_time": "2026-10-08 14:39:16"
+    },
+    {
+      "index": 10,
+      "title": "Mechanism for credibility assessment of online health information by medical students in the digital-intelligent age—a grounded theory study in China",
+      "first_author": "Jiang",
+      "year": 2025,
+      "source": "BMC Medical Education",
+      "doi": "https://doi.org/10.1186/s12909-025-08290-5",
+      "pdf_filename": "2025_Jiang_Mechanism_for_credibility_assessmen.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2025_Jiang_Mechanism_for_credibility_assessmen.pdf",
+      "file_size_kb": 1234.3,
+      "download_time": "2026-10-08 14:39:24"
+    }
+  ],
+  "subscription_provided_papers": [
+    {
+      "index": 2,
+      "title": "Refining the evaluation of speech synthesis: A summary of the Blizzard Challenge 2023",
+      "first_author": "Perrotin",
+      "year": 2024,
+      "source": "Computer Speech & Language",
+      "doi": "https://doi.org/10.1016/j.csl.2024.101747",
+      "pdf_filename": "2024_Perrotin_Refining_the_evaluation_of_speech_s.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Perrotin_Refining_the_evaluation_of_speech_s.pdf",
+      "file_size_kb": 1883.5,
+      "provided_time": "2026-10-08 15:07:32"
+    },
+    {
+      "index": 8,
+      "title": "I Like Their Autonomy and Closeness to Me: Uncovering the Perceived Appeal of Social-Media Influencers",
+      "first_author": "Chou",
+      "year": 2023,
+      "source": "未列明期刊/研討會",
+      "doi": "https://doi.org/10.1145/3544548.3580898",
+      "pdf_filename": "2023_Chou_I_Like_Their_Autonomy_and_Closeness.pdf.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2023_Chou_I_Like_Their_Autonomy_and_Closeness.pdf.pdf",
+      "file_size_kb": 1214.7,
+      "provided_time": "2026-10-08 15:07:32"
+    },
+    {
+      "index": 9,
+      "title": "Adopting strategies of mobile technology for assisted learning performance in higher education in China",
+      "first_author": "Yuan",
+      "year": 2025,
+      "source": "Computers and Education Open",
+      "doi": "https://doi.org/10.1016/j.caeo.2025.100263",
+      "pdf_filename": "2025_Yuan_Adopting_strategies_of_mobile_techn.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2025_Yuan_Adopting_strategies_of_mobile_techn.pdf",
+      "file_size_kb": 1612.7,
+      "provided_time": "2026-10-08 15:07:32"
+    }
+  ],
+  "subscription_pending_papers": [
+    {
+      "index": 1,
+      "title": "A meta-analysis of the factors associated with s-commerce intention: Hofstede's cultural dimensions as moderators",
+      "first_author": "Jadil",
+      "year": 2022,
+      "source": "Internet Research",
+      "doi": "https://doi.org/10.1108/intr-10-2021-0768",
+      "suggested_filename": "2022_Jadil_A_meta-analysis_of_the_factors_asso.pdf"
+    },
+    {
+      "index": 3,
+      "title": "Mediating Role of Social Commerce Trust in Behavioral Intention and Use",
+      "first_author": "Jeyaraj",
+      "year": 2022,
+      "source": "Information Systems Management",
+      "doi": "https://doi.org/10.1080/10580530.2022.2140370",
+      "suggested_filename": "2022_Jeyaraj_Mediating_Role_of_Social_Commerce_T.pdf"
+    },
+    {
+      "index": 4,
+      "title": "How Do Celebrity Characteristics as Streamers in Live‐Streaming Commerce Influence Impulsive Buying? A Case Study of Shopee Live",
+      "first_author": "Maharani",
+      "year": 2025,
+      "source": "Human Behavior and Emerging Technologies",
+      "doi": "https://doi.org/10.1155/hbe2/6977436",
+      "suggested_filename": "2025_Maharani_How_Do_Celebrity_Characteristics_as.pdf"
+    }
+  ]
+}
