@@ -1,0 +1,1056 @@
+{
+  "metadata": {
+    "total_papers": 19,
+    "total_raw_chunks": 1955,
+    "valid_modeled_chunks": 1667,
+    "topic_count": 6,
+    "total_network_edges": 1971,
+    "cross_paper_edges": 1562,
+    "pipeline": {
+      "dim_reduction": "UMAP (5-dim)",
+      "clustering": "Official BERTopic (UMAP + HDBSCAN + c-TF-IDF)",
+      "initial_outliers_merged": 264,
+      "c_tfidf_avg_words_A": 13423.5
+    },
+    "generated_at": "2026-11-26 16:17:26"
+  },
+  "topics": [
+    {
+      "topic_id": 0,
+      "name": "Topic 0: contact / mediated / parasocial",
+      "short_label": "contact / mediated / parasocial",
+      "chunk_count": 482,
+      "keywords": [
+        {
+          "term": "contact",
+          "c_tfidf": 0.0942
+        },
+        {
+          "term": "mediated",
+          "c_tfidf": 0.0477
+        },
+        {
+          "term": "parasocial",
+          "c_tfidf": 0.0373
+        },
+        {
+          "term": "effects",
+          "c_tfidf": 0.0359
+        },
+        {
+          "term": "intergroup",
+          "c_tfidf": 0.0346
+        },
+        {
+          "term": "outgroup",
+          "c_tfidf": 0.0283
+        },
+        {
+          "term": "intergroup contact",
+          "c_tfidf": 0.027
+        },
+        {
+          "term": "positive",
+          "c_tfidf": 0.0234
+        },
+        {
+          "term": "attitudes",
+          "c_tfidf": 0.0225
+        },
+        {
+          "term": "group",
+          "c_tfidf": 0.0216
+        }
+      ],
+      "paper_coverage": 14,
+      "share_pct": 28.9,
+      "representative_chunks": [
+        {
+          "chunk_id": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c020",
+          "paper": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+          "section": "**Direct intergroup contact**",
+          "excerpt": "**1036**\nJournal of Communication **66** (2016) 1032–1060 © 2016 International Communication Association\nI Saw You in the News\nM. Wojcieszak & R. Azrout\nmore outgroup friends opt to view positive outgroup portrayals, then any observed mediated contact effect c..."
+        },
+        {
+          "chunk_id": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c004",
+          "paper": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+          "section": "M. Wojcieszak & R. Azrout",
+          "excerpt": "Growing evidence in fact suggests that _mediated_ exposure to outgroup members may make people more favorable toward various groups (see Park, 2012).\nIn this article, we extend the boundary conditions of mediated contact theory and make both theoretical and me..."
+        },
+        {
+          "chunk_id": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c019",
+          "paper": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+          "section": "_Positive-negative asymmetry_",
+          "excerpt": "Some researchers have argued that negative mediated contact may have disproportionate effects on prejudice, as compared to positive contact (e.g., Brown & Hewstone, 2005; Paolini et al., 2010). Focusing on category salience (i.e., the awareness of a contact pe..."
+        }
+      ]
+    },
+    {
+      "topic_id": 1,
+      "name": "Topic 1: prejudice / intergroup / contact",
+      "short_label": "prejudice / intergroup / contact",
+      "chunk_count": 405,
+      "keywords": [
+        {
+          "term": "prejudice",
+          "c_tfidf": 0.0638
+        },
+        {
+          "term": "intergroup",
+          "c_tfidf": 0.0518
+        },
+        {
+          "term": "contact",
+          "c_tfidf": 0.0516
+        },
+        {
+          "term": "social",
+          "c_tfidf": 0.0406
+        },
+        {
+          "term": "threat",
+          "c_tfidf": 0.0396
+        },
+        {
+          "term": "groups",
+          "c_tfidf": 0.0345
+        },
+        {
+          "term": "outgroup",
+          "c_tfidf": 0.0329
+        },
+        {
+          "term": "intergroup contact",
+          "c_tfidf": 0.0266
+        },
+        {
+          "term": "ingroup",
+          "c_tfidf": 0.0248
+        },
+        {
+          "term": "theory",
+          "c_tfidf": 0.0243
+        }
+      ],
+      "paper_coverage": 14,
+      "share_pct": 24.3,
+      "representative_chunks": [
+        {
+          "chunk_id": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice_c061",
+          "paper": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice.md",
+          "section": "**1** Multiple Paths to Reducing Prejudice and Discrimination",
+          "excerpt": "##### CONTENTS OF THIS VOLUME\n##### Background Factors Affecting Prejudice\nThe first section of this volume discusses background factors that need to be understood in attempting to reduce prejudice. Following the present introductory chapter, Walter and Cookie..."
+        },
+        {
+          "chunk_id": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice_c013",
+          "paper": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice.md",
+          "section": "Preface",
+          "excerpt": "Part II of the volume presents recent findings by many eminent researchers on varied ways of combating prejudice. Thomas Pettigrew and Linda Tropp re­ port a massive meta-analysis that shows how strongly intergroup contact can affect prejudice, and some of the..."
+        },
+        {
+          "chunk_id": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture_c091",
+          "paper": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture.md",
+          "section": "**References**",
+          "excerpt": "Stephan, W. G., Ybarra, O., & Morrison, K. R. (2009). Intergroup threat theory. In T. D. Nelson (Ed.), _Handbook of prejudice, stereotyping, and discrimination_ (pp. 43–60). Mahwah, NJ: Erlbaum.\nTajfel, H., & Turner, J. C. (1979). An integrative theory of inte..."
+        }
+      ]
+    },
+    {
+      "topic_id": 2,
+      "name": "Topic 2: chinese / foreign / taiwan",
+      "short_label": "chinese / foreign / taiwan",
+      "chunk_count": 293,
+      "keywords": [
+        {
+          "term": "chinese",
+          "c_tfidf": 0.0708
+        },
+        {
+          "term": "foreign",
+          "c_tfidf": 0.0436
+        },
+        {
+          "term": "taiwan",
+          "c_tfidf": 0.0395
+        },
+        {
+          "term": "lifestyle",
+          "c_tfidf": 0.0326
+        },
+        {
+          "term": "culture",
+          "c_tfidf": 0.0325
+        },
+        {
+          "term": "political",
+          "c_tfidf": 0.0315
+        },
+        {
+          "term": "media",
+          "c_tfidf": 0.0306
+        },
+        {
+          "term": "journalism",
+          "c_tfidf": 0.0305
+        },
+        {
+          "term": "japan",
+          "c_tfidf": 0.0288
+        },
+        {
+          "term": "citizens",
+          "c_tfidf": 0.0284
+        }
+      ],
+      "paper_coverage": 8,
+      "share_pct": 17.6,
+      "representative_chunks": [
+        {
+          "chunk_id": "2026_Liang_Authoritarian_Persuasion_Foreign_Influencers_c028",
+          "paper": "2026_Liang_Authoritarian_Persuasion_Foreign_Influencers.md",
+          "section": "Theorizing Variation in Propaganda Effectiveness",
+          "excerpt": "10\nComparative Political Studies 0(0)\nThis framework provides a way to assess how audience and messenger identity together likely shape the impact of the CCP’s propaganda. For Chinese audiences, who have direct experience with their society and are frequently ..."
+        },
+        {
+          "chunk_id": "2026_Liang_Authoritarian_Persuasion_Foreign_Influencers_c070",
+          "paper": "2026_Liang_Authoritarian_Persuasion_Foreign_Influencers.md",
+          "section": "Discussion and Conclusion",
+          "excerpt": "22\nComparative Political Studies 0(0)\nChina, likely due to message saturation. The CCP’s efforts to cultivate foreign influencers will thus likely have limited impacts on domestic public opinion.\nHowever, for American audiences, we find strong evidence that th..."
+        },
+        {
+          "chunk_id": "2026_Liang_Authoritarian_Persuasion_Foreign_Influencers_c008",
+          "paper": "2026_Liang_Authoritarian_Persuasion_Foreign_Influencers.md",
+          "section": "Introduction",
+          "excerpt": "3\nLiang and McNamee\nAccording to one recent policy report, there are dozens of Western social media influencers posting regularly from China today, some of whom have tens of millions of followers domestically and millions more on overseas platforms (Ryan et al..."
+        }
+      ]
+    },
+    {
+      "topic_id": 3,
+      "name": "Topic 3: frequency / words / exposure",
+      "short_label": "frequency / words / exposure",
+      "chunk_count": 172,
+      "keywords": [
+        {
+          "term": "frequency",
+          "c_tfidf": 0.0721
+        },
+        {
+          "term": "words",
+          "c_tfidf": 0.0709
+        },
+        {
+          "term": "exposure",
+          "c_tfidf": 0.0579
+        },
+        {
+          "term": "subjects",
+          "c_tfidf": 0.0421
+        },
+        {
+          "term": "times",
+          "c_tfidf": 0.0393
+        },
+        {
+          "term": "stimulus",
+          "c_tfidf": 0.0385
+        },
+        {
+          "term": "frequencies",
+          "c_tfidf": 0.0311
+        },
+        {
+          "term": "stimuli",
+          "c_tfidf": 0.0263
+        },
+        {
+          "term": "sup",
+          "c_tfidf": 0.0255
+        },
+        {
+          "term": "response",
+          "c_tfidf": 0.0253
+        }
+      ],
+      "paper_coverage": 12,
+      "share_pct": 10.3,
+      "representative_chunks": [
+        {
+          "chunk_id": "1968_Zajonc_Attitudinal_Effects_of_Mere_Exposure_c001",
+          "paper": "1968_Zajonc_Attitudinal_Effects_of_Mere_Exposure.md",
+          "section": "Journal of Personality and Social Psychology Monograph Supplement",
+          "excerpt": "Volume 9, No. 2, Partj2\nJune 1968\nATTITUDINAL EFFECTS OF MERE EXPOSURE<sup>1</sup>\nROBERT B. ZAJONC\n_University of Michigan_\nThe hypothesis is offered that mere repeated exposure of the individual to a stimulus object enhances his attitude toward it. By \"mere\"..."
+        },
+        {
+          "chunk_id": "1968_Zajonc_Attitudinal_Effects_of_Mere_Exposure_c079",
+          "paper": "1968_Zajonc_Attitudinal_Effects_of_Mere_Exposure.md",
+          "section": "_Exposure_ — _Meaning: Experimental Evidence_",
+          "excerpt": "Although the results of the above studies are fairly consistent, the conditions under which they were carried out make their conclusions somewhat less than compelling. In the majority of instances, the circumstances of the repeated exposure were quite ambiguou..."
+        },
+        {
+          "chunk_id": "1968_Zajonc_Attitudinal_Effects_of_Mere_Exposure_c011",
+          "paper": "1968_Zajonc_Attitudinal_Effects_of_Mere_Exposure.md",
+          "section": "Journal of Personality and Social Psychology Monograph Supplement",
+          "excerpt": "This paper examines the frequency-value relationship, proposing that it is considerably more pervasive and general than implied by the Johnson-Thomson-Frincke results, and that it is, moreover, a special case of a broader and more basic phenomenon: the enhance..."
+        }
+      ]
+    },
+    {
+      "topic_id": 4,
+      "name": "Topic 4: risk / benefit / affect",
+      "short_label": "risk / benefit / affect",
+      "chunk_count": 171,
+      "keywords": [
+        {
+          "term": "risk",
+          "c_tfidf": 0.14
+        },
+        {
+          "term": "benefit",
+          "c_tfidf": 0.092
+        },
+        {
+          "term": "affect",
+          "c_tfidf": 0.0521
+        },
+        {
+          "term": "perceived",
+          "c_tfidf": 0.0445
+        },
+        {
+          "term": "items",
+          "c_tfidf": 0.0433
+        },
+        {
+          "term": "judgments",
+          "c_tfidf": 0.0422
+        },
+        {
+          "term": "slovic",
+          "c_tfidf": 0.0387
+        },
+        {
+          "term": "correlations",
+          "c_tfidf": 0.0333
+        },
+        {
+          "term": "negative",
+          "c_tfidf": 0.0325
+        },
+        {
+          "term": "affective",
+          "c_tfidf": 0.0315
+        }
+      ],
+      "paper_coverage": 13,
+      "share_pct": 10.3,
+      "representative_chunks": [
+        {
+          "chunk_id": "1994_Alhakami_Perceived_Risk_and_Benefit_c063",
+          "paper": "1994_Alhakami_Perceived_Risk_and_Benefit.md",
+          "section": "_REFERENCES_",
+          "excerpt": "16. E. Johnson and A. Tversky, \"Affect, Generalization and the Perception of Risk,\" **Journal of Personality and Social Psychology** 45, 20-31 (1983).\n17. R.B. Zajonc, \"Feeling and Thinking: Preferences Need No Inferences,\" **American Psychologist** 35, 151-17..."
+        },
+        {
+          "chunk_id": "2004_Slovic_Risk_as_Analysis_and_Risk_as_Feelings_c023",
+          "paper": "2004_Slovic_Risk_as_Analysis_and_Risk_as_Feelings.md",
+          "section": "**3.2. Risk and Benefit Judgments**",
+          "excerpt": "**315**\nThe earliest studies of risk perception also found that,whereasriskandbenefittendtobepositivelycorrelated in the world, they are negatively correlated in people’s minds (and judgments, Fischhoff _et al_ ., 1978). The significance of this finding for th..."
+        },
+        {
+          "chunk_id": "1994_Alhakami_Perceived_Risk_and_Benefit_c003",
+          "paper": "1994_Alhakami_Perceived_Risk_and_Benefit.md",
+          "section": "**ABSTRACT**",
+          "excerpt": "_Ali Siddiq Alhakami and Paul Slovic_\nJudgments of risk and judgments of benefit have been found to be inversely related. Activities or technologies that are judged high in risk tend to be judged low in benefit and vice-versa. In the present study, we examine ..."
+        }
+      ]
+    },
+    {
+      "topic_id": 5,
+      "name": "Topic 5: cross-sectional / effect / longitudinal",
+      "short_label": "cross-sectional / effect / longitudinal",
+      "chunk_count": 144,
+      "keywords": [
+        {
+          "term": "cross-sectional",
+          "c_tfidf": 0.1114
+        },
+        {
+          "term": "effect",
+          "c_tfidf": 0.1037
+        },
+        {
+          "term": "longitudinal",
+          "c_tfidf": 0.0929
+        },
+        {
+          "term": "model",
+          "c_tfidf": 0.0733
+        },
+        {
+          "term": "bias",
+          "c_tfidf": 0.061
+        },
+        {
+          "term": "time",
+          "c_tfidf": 0.0586
+        },
+        {
+          "term": "picture text",
+          "c_tfidf": 0.0564
+        },
+        {
+          "term": "text",
+          "c_tfidf": 0.0556
+        },
+        {
+          "term": "picture",
+          "c_tfidf": 0.0555
+        },
+        {
+          "term": "direct effect",
+          "c_tfidf": 0.0529
+        }
+      ],
+      "paper_coverage": 7,
+      "share_pct": 8.6,
+      "representative_chunks": [
+        {
+          "chunk_id": "2007_Maxwell_Bias_in_Cross_Sectional_Mediation_c105",
+          "paper": "2007_Maxwell_Bias_in_Cross_Sectional_Mediation.md",
+          "section": "Conclusion",
+          "excerpt": "Although bias in cross-sectional analyses of mediation is likely regardless of which longitudinal model accurately reflects the true longitudinal nature of mediation, the exact pattern of bias depends on the specific longitudinal model. For the autoregressive ..."
+        },
+        {
+          "chunk_id": "2007_Maxwell_Bias_in_Cross_Sectional_Mediation_c030",
+          "paper": "2007_Maxwell_Bias_in_Cross_Sectional_Mediation.md",
+          "section": "Mediation From the Perspective of an Autoregressive Model of Change",
+          "excerpt": "BIAS IN CROSS-SECTIONAL ANALYSES\n27\n<!-- Start of picture text -->\nX X<br>x x<br>X1 X2 X3<br>a a<br>M M<br>M1 m M2 m M3<br>b c b<br>Y<br>Y1 Y2 Y3<br>y y<br>Y<br><!-- End of picture text -->\n_Figure 3._ Longitudinal mediation model. _X_ � independent variable; ..."
+        },
+        {
+          "chunk_id": "2007_Maxwell_Bias_in_Cross_Sectional_Mediation_c037",
+          "paper": "2007_Maxwell_Bias_in_Cross_Sectional_Mediation.md",
+          "section": "Estimating the Cross-Sectional Direct Effect of _X_ on _Y_ : Autoregressive Model",
+          "excerpt": "<!-- Start of picture text -->\nax<br>� XtMt  � (4)<br>1 � mx ,<br>abx 2<br>� Xt , Yt  � �1 � mx ��1 � xy � , and (5)<br><!-- End of picture text -->\n<!-- Start of picture text -->\nbm a 2 bx<br>� MtYt  � �1 � my � � �1 � mx ��1 � my ��1 � xy � . (6)<br><!-- End..."
+        }
+      ]
+    }
+  ],
+  "paper_profiles": [
+    {
+      "paper": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "valid_chunks": 132,
+      "dominant_topic": 0,
+      "dominant_share": 76.5,
+      "secondary_topic": 1,
+      "secondary_share": 15.9,
+      "cross_paper_edges": 561,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 101,
+        "Topic_1": 21,
+        "Topic_3": 3,
+        "Topic_4": 3,
+        "Topic_5": 4
+      }
+    },
+    {
+      "paper": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact.md",
+      "valid_chunks": 137,
+      "dominant_topic": 1,
+      "dominant_share": 45.3,
+      "secondary_topic": 0,
+      "secondary_share": 35.0,
+      "cross_paper_edges": 435,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 48,
+        "Topic_1": 62,
+        "Topic_3": 6,
+        "Topic_4": 3,
+        "Topic_5": 18
+      }
+    },
+    {
+      "paper": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+      "valid_chunks": 109,
+      "dominant_topic": 0,
+      "dominant_share": 55.0,
+      "secondary_topic": 1,
+      "secondary_share": 21.1,
+      "cross_paper_edges": 422,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 60,
+        "Topic_1": 23,
+        "Topic_2": 13,
+        "Topic_3": 9,
+        "Topic_4": 2,
+        "Topic_5": 2
+      }
+    },
+    {
+      "paper": "2012_Park_Mediated_Intergroup_Contact_Synthesis.md",
+      "valid_chunks": 74,
+      "dominant_topic": 0,
+      "dominant_share": 74.3,
+      "secondary_topic": 1,
+      "secondary_share": 18.9,
+      "cross_paper_edges": 338,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 55,
+        "Topic_1": 14,
+        "Topic_2": 2,
+        "Topic_3": 1,
+        "Topic_4": 2
+      }
+    },
+    {
+      "paper": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice.md",
+      "valid_chunks": 111,
+      "dominant_topic": 1,
+      "dominant_share": 96.4,
+      "secondary_topic": 0,
+      "secondary_share": 3.6,
+      "cross_paper_edges": 315,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 4,
+        "Topic_1": 107
+      }
+    },
+    {
+      "paper": "2020_Neubaum_Digital_Destigmatization_Networking_Profiles.md",
+      "valid_chunks": 121,
+      "dominant_topic": 0,
+      "dominant_share": 86.8,
+      "secondary_topic": 1,
+      "secondary_share": 11.6,
+      "cross_paper_edges": 268,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 105,
+        "Topic_1": 14,
+        "Topic_3": 2
+      }
+    },
+    {
+      "paper": "2009_Stephan_Intergroup_Threat_Theory_Handbook.md",
+      "valid_chunks": 116,
+      "dominant_topic": 1,
+      "dominant_share": 87.1,
+      "secondary_topic": 0,
+      "secondary_share": 6.9,
+      "cross_paper_edges": 260,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 8,
+        "Topic_1": 101,
+        "Topic_4": 7
+      }
+    },
+    {
+      "paper": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture.md",
+      "valid_chunks": 85,
+      "dominant_topic": 2,
+      "dominant_share": 50.6,
+      "secondary_topic": 1,
+      "secondary_share": 24.7,
+      "cross_paper_edges": 218,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 14,
+        "Topic_1": 21,
+        "Topic_2": 43,
+        "Topic_3": 1,
+        "Topic_5": 6
+      }
+    },
+    {
+      "paper": "2005_Schiappa_Parasocial_Contact_Hypothesis.md",
+      "valid_chunks": 91,
+      "dominant_topic": 0,
+      "dominant_share": 67.0,
+      "secondary_topic": 1,
+      "secondary_share": 28.6,
+      "cross_paper_edges": 183,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 61,
+        "Topic_1": 26,
+        "Topic_3": 3,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "2017_Wang_Taiwan_Citizens_Views_of_China_Cross_Strait.md",
+      "valid_chunks": 49,
+      "dominant_topic": 2,
+      "dominant_share": 69.4,
+      "secondary_topic": 1,
+      "secondary_share": 18.4,
+      "cross_paper_edges": 51,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 5,
+        "Topic_1": 9,
+        "Topic_2": 34,
+        "Topic_3": 1
+      }
+    },
+    {
+      "paper": "2004_Slovic_Risk_as_Analysis_and_Risk_as_Feelings.md",
+      "valid_chunks": 84,
+      "dominant_topic": 4,
+      "dominant_share": 100.0,
+      "secondary_topic": 4,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 28,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_4": 84
+      }
+    },
+    {
+      "paper": "1994_Alhakami_Perceived_Risk_and_Benefit.md",
+      "valid_chunks": 66,
+      "dominant_topic": 4,
+      "dominant_share": 86.4,
+      "secondary_topic": 3,
+      "secondary_share": 12.1,
+      "cross_paper_edges": 26,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_3": 8,
+        "Topic_4": 57,
+        "Topic_5": 1
+      }
+    },
+    {
+      "paper": "2026_Liang_Authoritarian_Persuasion_Foreign_Influencers.md",
+      "valid_chunks": 89,
+      "dominant_topic": 2,
+      "dominant_share": 96.6,
+      "secondary_topic": 1,
+      "secondary_share": 2.2,
+      "cross_paper_edges": 7,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_1": 2,
+        "Topic_2": 86,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "1998_Stephan_Prejudice_toward_Immigrants_Integrated_Threat.md",
+      "valid_chunks": 3,
+      "dominant_topic": 1,
+      "dominant_share": 66.7,
+      "secondary_topic": 4,
+      "secondary_share": 33.3,
+      "cross_paper_edges": 5,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 2,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "2025_Chen_Red_Social_Media_Disinformation_Z_Generation.md",
+      "valid_chunks": 20,
+      "dominant_topic": 2,
+      "dominant_share": 95.0,
+      "secondary_topic": 0,
+      "secondary_share": 5.0,
+      "cross_paper_edges": 3,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 1,
+        "Topic_2": 19
+      }
+    },
+    {
+      "paper": "1968_Zajonc_Attitudinal_Effects_of_Mere_Exposure.md",
+      "valid_chunks": 141,
+      "dominant_topic": 3,
+      "dominant_share": 95.7,
+      "secondary_topic": 0,
+      "secondary_share": 2.8,
+      "cross_paper_edges": 2,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 4,
+        "Topic_1": 1,
+        "Topic_3": 135,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "2007_Maxwell_Bias_in_Cross_Sectional_Mediation.md",
+      "valid_chunks": 111,
+      "dominant_topic": 5,
+      "dominant_share": 100.0,
+      "secondary_topic": 5,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 1,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_5": 111
+      }
+    },
+    {
+      "paper": "2013_Hanusch_Lifestyle_Journalism_Professional_Views.md",
+      "valid_chunks": 81,
+      "dominant_topic": 2,
+      "dominant_share": 70.4,
+      "secondary_topic": 0,
+      "secondary_share": 17.3,
+      "cross_paper_edges": 1,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 14,
+        "Topic_1": 2,
+        "Topic_2": 57,
+        "Topic_3": 2,
+        "Topic_4": 6
+      }
+    },
+    {
+      "paper": "2026_Chang_Who_Fears_Which_Great_Power_East_Asia.md",
+      "valid_chunks": 47,
+      "dominant_topic": 2,
+      "dominant_share": 83.0,
+      "secondary_topic": 4,
+      "secondary_share": 6.4,
+      "cross_paper_edges": 0,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 2,
+        "Topic_2": 39,
+        "Topic_3": 1,
+        "Topic_4": 3,
+        "Topic_5": 2
+      }
+    }
+  ],
+  "top_intra_topic_bridges": [
+    {
+      "sim": 0.931,
+      "topic_u": 1,
+      "topic_v": 1,
+      "chunk_a": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c110",
+      "paper_a": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+      "section_a": "**References**",
+      "excerpt_a": "- Voci, A., & Hewstone, M. (2003). Intergroup contact and prejudice towards immigrants in Italy: The mediational role of anxiety and the moderational role of group salience. _Group Processes & Intergroup Relations_ , **6...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c145",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "**References**",
+      "excerpt_b": "- Visintin, E. P., Voci, A., Pagotto, L., & Hewstone, M. (2017). Direct, extended, and massmediated contact with immigrants in Italy: Their associations with emotions, prejudice, and humanity perceptions. _Journal of App..."
+    },
+    {
+      "sim": 0.9206,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c101",
+      "paper_a": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+      "section_a": "**References**",
+      "excerpt_a": "- Ortiz, M., & Harwood, J. (2007). A social cognitive theory approach to the effects of mediated intergroup contact on intergroup attitudes. _Journal of Broadcasting & Electronic Media_ , **51** (4), 615–631.\n- Park, S. ...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c134",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "**References**",
+      "excerpt_b": "- Ortiz, M., & Harwood, J. (2007). A social cognitive theory approach to the effects of mediated intergroup contact on intergroup attitudes. _Journal of Broadcasting & Electronic Media_ , _51_ , 615–631. doi: 10.1080/088..."
+    },
+    {
+      "sim": 0.9128,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c136",
+      "paper_a": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_a": "**References**",
+      "excerpt_a": "- Park, S.-Y. (2012). Mediated intergroup contact: Concept explication, synthesis, and application. _Mass Communication and Society_ , _15_ , 136–159. doi: 10.1080/15205436.2011.558804.\n- Pettigrew, T. F. (1998). Intergr...",
+      "chunk_b": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture_c088",
+      "paper_b": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture.md",
+      "section_b": "**References**",
+      "excerpt_b": "Pettigrew, T. F., & Tropp, L. R. (2006). A meta-analytic test of intergroup contact theory. _Journal of Personality and Social Psychology, 90_ , 751–783.\nPettigrew, T. F., & Tropp, L. R. (2011). _When groups meet: The dy..."
+    },
+    {
+      "sim": 0.9039,
+      "topic_u": 1,
+      "topic_v": 1,
+      "chunk_a": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice_c050",
+      "paper_a": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice.md",
+      "section_a": "**1** Multiple Paths to Reducing Prejudice and Discrimination",
+      "excerpt_a": "Pettigrew and Tropp (Chap. 5 in this volume) have recently conducted a massive meta-analysis of 203 studies on intergroup contact as an influence on varied measures of prejudice. Overall, 94% of these studies found an in...",
+      "chunk_b": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact_c117",
+      "paper_b": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact.md",
+      "section_b": "_Does Intergroup Contact Reduce Prejudice?_",
+      "excerpt_b": "PETTIGREW AND TROPP\n766\nThe meta-analytic results clearly indicate that intergroup contact typically reduces intergroup prejudice. Synthesizing effects from 696 samples, the meta-analysis reveals that greater intergroup ..."
+    },
+    {
+      "sim": 0.8964,
+      "topic_u": 1,
+      "topic_v": 1,
+      "chunk_a": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c145",
+      "paper_a": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_a": "**References**",
+      "excerpt_a": "- Visintin, E. P., Voci, A., Pagotto, L., & Hewstone, M. (2017). Direct, extended, and massmediated contact with immigrants in Italy: Their associations with emotions, prejudice, and humanity perceptions. _Journal of App...",
+      "chunk_b": "2020_Neubaum_Digital_Destigmatization_Networking_Profiles_c122",
+      "paper_b": "2020_Neubaum_Digital_Destigmatization_Networking_Profiles.md",
+      "section_b": "**References**",
+      "excerpt_b": "- Visintin, E. P., Voci, A., Pagotto, L., & Hewstone, M. (2017). Direct, extended, and massmediated contact with immigrants in Italy: Their associations with emotions, prejudice, and humanity perceptions: Different types..."
+    },
+    {
+      "sim": 0.8905,
+      "topic_u": 1,
+      "topic_v": 1,
+      "chunk_a": "2009_Stephan_Intergroup_Threat_Theory_Handbook_c109",
+      "paper_a": "2009_Stephan_Intergroup_Threat_Theory_Handbook.md",
+      "section_a": "**Concluding Comments**",
+      "excerpt_a": "- Stephan, W. G., & Renfro, C. L. (2002). The role of threats in intergroup relations. In D. Mackie & E. R. Smith (Eds.), _From prejudice to intergroup emotions_ (pp. 191-208) _._ New York: Psychology Press.\n- Stephan, W...",
+      "chunk_b": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture_c091",
+      "paper_b": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture.md",
+      "section_b": "**References**",
+      "excerpt_b": "Stephan, W. G., Ybarra, O., & Morrison, K. R. (2009). Intergroup threat theory. In T. D. Nelson (Ed.), _Handbook of prejudice, stereotyping, and discrimination_ (pp. 43–60). Mahwah, NJ: Erlbaum.\nTajfel, H., & Turner, J. ..."
+    },
+    {
+      "sim": 0.8814,
+      "topic_u": 1,
+      "topic_v": 1,
+      "chunk_a": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice_c051",
+      "paper_a": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice.md",
+      "section_a": "**1** Multiple Paths to Reducing Prejudice and Discrimination",
+      "excerpt_a": "Another crucial theoretical question in Pettigrew and Tropp's research was whether beneficial effects of contact with specific outgroup individuals would generalize to new social situations, to the whole outgroup, or to ...",
+      "chunk_b": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c006",
+      "paper_b": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+      "section_b": "**Intergroup contact**",
+      "excerpt_b": "Intergroup contact theory suggests that interactions with outgroup members foster positive outgroup attitudes (Allport, 1954). The theory applies across contexts and groups, and meta-analyses find moderate negative relat..."
+    },
+    {
+      "sim": 0.8803,
+      "topic_u": 1,
+      "topic_v": 1,
+      "chunk_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact_c137",
+      "paper_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact.md",
+      "section_a": "_Directions for Future Research_",
+      "excerpt_a": "PETTIGREW AND TROPP\n768\nGiven the current state of the research literature, there is little need to demonstrate further contact’s general ability to lessen prejudice. Results from the meta-analysis conclusively show that...",
+      "chunk_b": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c006",
+      "paper_b": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+      "section_b": "**Intergroup contact**",
+      "excerpt_b": "Intergroup contact theory suggests that interactions with outgroup members foster positive outgroup attitudes (Allport, 1954). The theory applies across contexts and groups, and meta-analyses find moderate negative relat..."
+    }
+  ],
+  "top_inter_topic_bridges": [
+    {
+      "sim": 0.853,
+      "topic_u": 0,
+      "topic_v": 1,
+      "chunk_a": "2012_Park_Mediated_Intergroup_Contact_Synthesis_c048",
+      "paper_a": "2012_Park_Mediated_Intergroup_Contact_Synthesis.md",
+      "section_a": "Cognitive and Behavioral Mediators",
+      "excerpt_a": "In contact theory, the processes have been explored in various routes that encompass such mechanisms as learning, decreased negative emotion and= or increased positive emotion, and behavioral modification. Similarly, med...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c012",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "**Mechanisms of prejudice reduction**",
+      "excerpt_b": "In a meta-analysis testing the explanatory mechanisms of prejudice reduction as a result of direct contact, Pettigrew and Tropp (2008) confirmed intergroup anxiety and empathy as significant mediators of the relationship..."
+    },
+    {
+      "sim": 0.8485,
+      "topic_u": 1,
+      "topic_v": 0,
+      "chunk_a": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice_c050",
+      "paper_a": "2000_Stephan_Integrated_Threat_Theory_of_Prejudice.md",
+      "section_a": "**1** Multiple Paths to Reducing Prejudice and Discrimination",
+      "excerpt_a": "Pettigrew and Tropp (Chap. 5 in this volume) have recently conducted a massive meta-analysis of 203 studies on intergroup contact as an influence on varied measures of prejudice. Overall, 94% of these studies found an in...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c090",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "**Discussion**",
+      "excerpt_b": "The present meta-analysis focused on the effects of mediated intergroup contact on prejudicial attitudes. Both positive and negative mediated-contact effects on prejudice were examined, producing associations of a simila..."
+    },
+    {
+      "sim": 0.842,
+      "topic_u": 1,
+      "topic_v": 0,
+      "chunk_a": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c079",
+      "paper_a": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+      "section_a": "**Notes**",
+      "excerpt_a": "- 1 Scant work attends to negative mediated contact. Self-reported recall of negative media characters predicts prejudice (Fujioka, 1999; Ramasubramanian, 2010), and experimental exposure to a negative intergroup interac...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c019",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "_Positive-negative asymmetry_",
+      "excerpt_b": "Some researchers have argued that negative mediated contact may have disproportionate effects on prejudice, as compared to positive contact (e.g., Brown & Hewstone, 2005; Paolini et al., 2010). Focusing on category salie..."
+    },
+    {
+      "sim": 0.8417,
+      "topic_u": 1,
+      "topic_v": 0,
+      "chunk_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact_c102",
+      "paper_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact.md",
+      "section_a": "_Supplementary Analyses of Participant and Study Moderators_",
+      "excerpt_a": "A final set of analyses examines several additional participant and study variables as potential moderators for contact–prejudice effects.<sup>11</sup>\n_Target group._ Extending our analysis of the intergroup contexts un...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c090",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "**Discussion**",
+      "excerpt_b": "The present meta-analysis focused on the effects of mediated intergroup contact on prejudicial attitudes. Both positive and negative mediated-contact effects on prejudice were examined, producing associations of a simila..."
+    },
+    {
+      "sim": 0.8344,
+      "topic_u": 1,
+      "topic_v": 0,
+      "chunk_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact_c117",
+      "paper_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact.md",
+      "section_a": "_Does Intergroup Contact Reduce Prejudice?_",
+      "excerpt_a": "PETTIGREW AND TROPP\n766\nThe meta-analytic results clearly indicate that intergroup contact typically reduces intergroup prejudice. Synthesizing effects from 696 samples, the meta-analysis reveals that greater intergroup ...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c090",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "**Discussion**",
+      "excerpt_b": "The present meta-analysis focused on the effects of mediated intergroup contact on prejudicial attitudes. Both positive and negative mediated-contact effects on prejudice were examined, producing associations of a simila..."
+    },
+    {
+      "sim": 0.8335,
+      "topic_u": 0,
+      "topic_v": 1,
+      "chunk_a": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c126",
+      "paper_a": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_a": "**References**",
+      "excerpt_a": "- Jöreskog, K. G., & Sörbom, D. (2014). _LISREL 9.2 for Windows [computer software]_ . Lincolnwood, IL: Scientific Software International.\n- Joyce, N., & Harwood, J. (2014). Improving intergroup attitudes through televis...",
+      "chunk_b": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture_c083",
+      "paper_b": "2025_Chen_Parasocial_but_Meaningful_Foreign_Culture.md",
+      "section_b": "**References**",
+      "excerpt_b": "Joyce, N., & Harwood, J. (2014). Improving intergroup attitudes through televised vicarious intergroup contact: Social cognitive processing of ingroup and outgroup information. _Communication Research, 41_ , 627–643.\nKan..."
+    },
+    {
+      "sim": 0.8296,
+      "topic_u": 0,
+      "topic_v": 1,
+      "chunk_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact_c119",
+      "paper_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact.md",
+      "section_a": "_Does Intergroup Contact Reduce Prejudice?_",
+      "excerpt_a": "Results from our analysis also show that intergroup contact effects typically generalize beyond participants in the immediate contact situation. Indeed, the generalization of contact’s effects appears to be far broader t...",
+      "chunk_b": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact_c006",
+      "paper_b": "2016_Wojcieszak_I_Saw_You_in_the_News_Mediated_Contact.md",
+      "section_b": "**Intergroup contact**",
+      "excerpt_b": "Intergroup contact theory suggests that interactions with outgroup members foster positive outgroup attitudes (Allport, 1954). The theory applies across contexts and groups, and meta-analyses find moderate negative relat..."
+    },
+    {
+      "sim": 0.8293,
+      "topic_u": 1,
+      "topic_v": 0,
+      "chunk_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact_c014",
+      "paper_a": "2006_Pettigrew_Meta_Analytic_Test_Intergroup_Contact.md",
+      "section_a": "Past Reviews of the Intergroup Contact Literature",
+      "excerpt_a": "Stephan (1987) acknowledged that intergroup contact has the potential to reduce prejudice, but he emphasized the complexity involved in the link between intergroup contact and prejudice. For example, characteristics of t...",
+      "chunk_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis_c024",
+      "paper_b": "2020_Banas_Mediated_Contact_and_Prejudice_Meta_Analysis.md",
+      "section_b": "_Vicarious versus parasocial contact_",
+      "excerpt_b": "Although both the vicarious (e.g., Joyce & Harwood, 2014; Ortiz & Harwood, 2007) and parasocial (e.g., Hoffner & Cohen, 2015; Shim, Zhang, & Harwood, 2012; Wong, Lookadoo, & Nisbett, 2017) contact literatures provide emp..."
+    }
+  ],
+  "topic_connectivity_and_holes": [
+    {
+      "topic_a": 0,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.5932,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.5586,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.5478,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.5033,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.4515,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.4872,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.4462,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 3,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.7089,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 3,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.5705,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 4,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 0,
+      "centroid_cosine": 0.5508,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 1,
+      "centroid_cosine": 0.6198,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 2,
+      "cross_paper_bridge_edges": 2,
+      "centroid_cosine": 0.6016,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 6,
+      "centroid_cosine": 0.5918,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 2,
+      "cross_paper_bridge_edges": 9,
+      "centroid_cosine": 0.5905,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 1,
+      "cross_paper_bridge_edges": 304,
+      "centroid_cosine": 0.8569,
+      "is_structural_hole": false
+    }
+  ]
+}

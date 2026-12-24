@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刷到的中國（最新修訂稿版）｜涵化框架與三類平行好感中介互動簡報</title>
+<style>
+  :root {
+    --bg-outer: #0F172A;
+    --bg-canvas: #FAF9F6;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F2F0EB;
+    --bg-tint: #EEF3F8;
+    --navy: #162644;
+    --navy-light: #2B4570;
+    --slate: #475A75;
+    --muted: #6A798E;
+    --accent: #C83E3B;
+    --accent-soft: #FDF0F0;
+    --accent-border: #F2C2C1;
+    --teal: #1D7A6E;
+    --teal-soft: #EBF7F5;
+    --amber: #B47119;
+    --amber-soft: #FDF5E7;
+    --indigo: #4A56A8;
+    --indigo-soft: #EFF1FC;
+    --border: #E2DFD7;
+    --shadow-sm: 0 2px 8px rgba(22, 38, 68, 0.06);
+    --shadow-md: 0 8px 24px rgba(22, 38, 68, 0.10);
+    --shadow-lg: 0 20px 52px rgba(15, 23, 42, 0.22);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, sans-serif;
+    --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+    --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-outer);
+    font-family: var(--font-sans);
+    color: var(--navy);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* 16:9 Fullscreen Stage */
+  .viewport-shell {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 18% 18%, #1E293B 0%, #0B1120 100%);
+    padding: 10px;
+  }
+
+  .stage {
+    position: relative;
+    width: min(calc(100vw - 20px), calc((100vh - 20px) * 16 / 9));
+    height: min(calc(100vh - 20px), calc((100vw - 20px) * 9 / 16));
+    background: var(--bg-canvas);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  :fullscreen .viewport-shell, :-webkit-full-screen .viewport-shell { padding: 0; }
+  :fullscreen .stage, :-webkit-full-screen .stage {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    border-radius: 0;
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: rgba(22, 38, 68, 0.08); z-index: 40;
+  }
+  .progress-fill {
+    height: 100%; width: 6.25%;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--indigo) 50%, var(--accent) 100%);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Top Bar */
+  .topbar {
+    height: 50px; padding: 4px 22px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(250, 249, 246, 0.97);
+    flex-shrink: 0; z-index: 30;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .chapter-pill {
+    display: inline-flex; align-items: center;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .topbar-title {
+    font-size: 13px; font-weight: 600; color: var(--slate);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .topbar-actions { display: flex; align-items: center; gap: 7px; }
+
+  .tool-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 29px; padding: 0 10px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--bg-card);
+    color: var(--navy); font-family: var(--font-sans);
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tool-btn:hover { border-color: var(--navy); background: var(--bg-tint); transform: translateY(-1px); }
+  .tool-btn.accent-outline { border-color: var(--accent-border); color: var(--accent); }
+  .tool-btn.accent-outline:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .tool-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* Slides */
+  .slides-container { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0; padding: 20px 34px 12px;
+    display: flex; flex-direction: column;
+    opacity: 0; pointer-events: none; transform: translateX(26px);
+    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto; user-select: text;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+  .slide.prev-exit { transform: translateX(-26px); }
+
+  .slide-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 14px; margin-bottom: 12px; flex-shrink: 0;
+  }
+  .slide-kicker {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    color: var(--accent); margin-bottom: 2px;
+  }
+  .slide-title {
+    font-size: clamp(19px, 2.2vw, 27px); font-weight: 800;
+    color: var(--navy); line-height: 1.24; letter-spacing: -0.01em;
+  }
+  .slide-subtitle { font-size: 13px; color: var(--slate); margin-top: 3px; line-height: 1.45; }
+
+  .interactive-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; color: var(--teal);
+    background: var(--teal-soft); border: 1px solid rgba(29, 122, 110, 0.25);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .sim-disclaimer {
+    font-size: 10.5px; color: var(--amber); background: var(--amber-soft);
+    border: 1px solid rgba(180, 113, 25, 0.28); border-radius: 6px;
+    padding: 4px 9px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+  }
+
+  .slide-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 11px; }
+
+  .slide-citation {
+    margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--border);
+    font-size: 10.5px; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-shrink: 0;
+  }
+
+  /* Bottom Footer */
+  .bottombar {
+    height: 44px; padding: 0 22px; border-top: 1px solid var(--border);
+    background: rgba(250, 249, 246, 0.97);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0; z-index: 30;
+  }
+  .nav-group { display: flex; align-items: center; gap: 9px; }
+  .nav-arrow {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 29px; padding: 0 11px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--bg-card);
+    color: var(--navy); font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav-arrow:hover:not(:disabled) { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+  .page-dots { display: flex; align-items: center; gap: 4.5px; }
+  .dot-btn {
+    width: 7.5px; height: 7.5px; border-radius: 999px; border: none;
+    background: #D3CEC4; cursor: pointer; transition: all 0.2s ease; padding: 0;
+  }
+  .dot-btn:hover { background: var(--slate); }
+  .dot-btn.active { width: 20px; background: var(--accent); }
+  .page-counter {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    color: var(--navy); min-width: 54px; text-align: right;
+  }
+  .kbd-hint { font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  kbd {
+    display: inline-block; padding: 1px 4.5px; font-family: var(--font-mono);
+    font-size: 10px; color: var(--navy); background: #fff;
+    border: 1px solid #CFCAC0; border-radius: 4px; box-shadow: 0 1px 0 #CFCAC0;
+  }
+
+  /* Drawer TOC */
+  .drawer-backdrop {
+    position: absolute; inset: 0; background: rgba(15, 23, 42, 0.44);
+    backdrop-filter: blur(2px); opacity: 0; pointer-events: none;
+    transition: opacity 0.24s ease; z-index: 50;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .toc-drawer {
+    position: absolute; top: 0; left: 0; bottom: 0; width: min(390px, 88%);
+    background: #fff; box-shadow: var(--shadow-lg);
+    transform: translateX(-102%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 60; display: flex; flex-direction: column;
+  }
+  .toc-drawer.open { transform: translateX(0); }
+  .toc-header {
+    padding: 15px 18px; background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .toc-header h2 { font-size: 14.5px; font-weight: 700; }
+  .toc-close {
+    width: 28px; height: 28px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.28); background: transparent;
+    color: #fff; font-size: 16px; cursor: pointer; display: grid; place-items: center;
+  }
+  .toc-close:hover { background: rgba(255,255,255,0.14); }
+  .toc-list { flex: 1; overflow-y: auto; padding: 10px 12px 18px; }
+  .toc-chapter { margin-bottom: 10px; }
+  .toc-chapter-label {
+    font-size: 10.5px; font-weight: 800; color: var(--accent);
+    letter-spacing: 0.05em; padding: 3px 8px; margin-bottom: 3px;
+  }
+  .toc-item {
+    width: 100%; text-align: left; display: flex; align-items: center; gap: 9px;
+    padding: 6.5px 9px; border-radius: 8px; border: 1px solid transparent;
+    background: transparent; cursor: pointer; font-family: var(--font-sans);
+    transition: all 0.14s ease; margin-bottom: 2px;
+  }
+  .toc-item:hover { background: var(--bg-tint); }
+  .toc-item.active { background: var(--accent-soft); border-color: var(--accent-border); }
+  .toc-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--muted); width: 20px; }
+  .toc-item.active .toc-num { color: var(--accent); }
+  .toc-name { font-size: 12px; font-weight: 600; color: var(--navy); flex: 1; line-height: 1.3; }
+  .toc-tag {
+    font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    background: var(--bg-subtle); color: var(--slate); white-space: nowrap;
+  }
+  .toc-tag.done { background: var(--teal-soft); color: var(--teal); }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-12 { display: grid; grid-template-columns: 1.18fr 1fr; gap: 14px; }
+  .grid-21 { display: grid; grid-template-columns: 1fr 1.28fr; gap: 14px; }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm);
+  }
+  .card-tint {
+    background: var(--bg-tint); border: 1px solid #D4DFEC;
+    border-radius: var(--radius-md); padding: 12px 15px;
+  }
+  .card-accent {
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    border-radius: var(--radius-md); padding: 12px 15px;
+  }
+  .card-title {
+    font-size: 14px; font-weight: 800; color: var(--navy);
+    margin-bottom: 5px; display: flex; align-items: center; gap: 7px;
+  }
+  .card-text { font-size: 12.5px; color: var(--slate); line-height: 1.55; }
+
+  .mini-chip {
+    display: inline-block; font-size: 10.5px; font-weight: 700;
+    background: var(--bg-subtle); color: var(--slate);
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 18px; border-radius: 9px; border: none;
+    background: var(--navy); color: #fff; font-family: var(--font-sans);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(22, 38, 68, 0.22); transition: all 0.16s ease;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 15px; border-radius: 9px; border: 1.5px solid var(--navy);
+    background: transparent; color: var(--navy); font-family: var(--font-sans);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+  }
+  .btn-secondary:hover { background: var(--bg-tint); }
+
+  /* Cover */
+  .cover-layout {
+    flex: 1; display: grid; grid-template-columns: 1.32fr 0.88fr;
+    gap: 24px; align-items: center; padding: 6px 4px;
+  }
+  .cover-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--indigo) 100%);
+    color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+    padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .cover-main-title {
+    font-family: var(--font-serif); font-size: clamp(32px, 4.1vw, 46px);
+    font-weight: 900; color: var(--navy); line-height: 1.14; margin-bottom: 8px;
+  }
+  .cover-main-title span { color: var(--accent); }
+  .cover-sub { font-size: clamp(16px, 1.75vw, 21px); font-weight: 700; color: var(--navy-light); margin-bottom: 8px; line-height: 1.38; }
+  .cover-en { font-size: 12.5px; color: var(--muted); font-style: italic; margin-bottom: 16px; line-height: 1.48; }
+  .upgrade-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .upgrade-pill {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px;
+    background: var(--indigo-soft); color: var(--indigo); border: 1px solid rgba(74, 86, 168, 0.25);
+  }
+  .cover-meta-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-top: 4px solid var(--accent); border-radius: var(--radius-lg);
+    padding: 20px 22px; box-shadow: var(--shadow-md);
+  }
+  .meta-org {
+    font-size: 13.5px; font-weight: 800; color: var(--navy);
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .meta-row { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 6px 0; font-size: 13px; }
+  .meta-label { font-weight: 700; color: var(--muted); font-size: 11.5px; }
+  .meta-value { font-weight: 700; color: var(--navy); }
+
+  /* 3D Flip Cards */
+  .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; flex: 1; min-height: 205px; }
+  .flip-card { perspective: 1100px; cursor: pointer; min-height: 195px; }
+  .flip-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-md); padding: 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .flip-front { background: #fff; border-top: 4px solid var(--navy); }
+  .flip-front:hover { border-color: var(--navy); box-shadow: var(--shadow-md); }
+  .flip-back {
+    background: linear-gradient(155deg, #162644 0%, #27406D 100%);
+    color: #fff; transform: rotateY(180deg); border-color: var(--navy);
+  }
+  .flip-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-size: 15px; font-weight: 800; margin-bottom: 8px;
+  }
+  .flip-front h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 5px; line-height: 1.3; }
+  .flip-front p { font-size: 12.5px; color: var(--slate); line-height: 1.5; }
+  .flip-cue { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: 8px; }
+  .flip-back .flip-back-tag { font-size: 10.5px; font-weight: 700; color: #FBD38D; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .flip-back h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+  .flip-back p { font-size: 12px; line-height: 1.52; color: rgba(255,255,255,0.92); }
+  .flip-back .flip-cue { color: #9AE6B4; }
+
+  /* Quiz */
+  .quiz-box {
+    background: #fff; border: 1.5px solid #D4DFEC;
+    border-radius: var(--radius-md); padding: 12px 16px; box-shadow: var(--shadow-sm);
+  }
+  .quiz-q { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.45; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .quiz-opt {
+    text-align: left; padding: 8px 11px; border-radius: 8px;
+    border: 1.5px solid var(--border); background: var(--bg-canvas);
+    color: var(--navy); font-family: var(--font-sans);
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; line-height: 1.4;
+  }
+  .quiz-opt:hover { border-color: var(--navy); background: var(--bg-tint); }
+  .quiz-opt.correct { border-color: var(--teal); background: var(--teal-soft); color: #124A42; }
+  .quiz-opt.wrong { border-color: var(--accent); background: var(--accent-soft); color: #8A201E; }
+  .quiz-feedback {
+    margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+    font-size: 12px; line-height: 1.52; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: var(--teal-soft); border-left: 4px solid var(--teal); color: #124A42; }
+  .quiz-feedback.err { background: var(--accent-soft); border-left: 4px solid var(--accent); color: #7A1F1D; }
+
+  /* Branching Scenario */
+  .scenario-panel {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px 16px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 10px; flex: 1;
+  }
+  .step-crumbs { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; flex-wrap: wrap; }
+  .crumb { padding: 2.5px 9px; border-radius: 999px; background: var(--bg-subtle); color: var(--muted); }
+  .crumb.active { background: var(--navy); color: #fff; }
+  .crumb.done { background: var(--teal-soft); color: var(--teal); }
+  .branch-btn {
+    text-align: left; padding: 10px 13px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--bg-canvas);
+    cursor: pointer; transition: all 0.16s ease; font-family: var(--font-sans);
+  }
+  .branch-btn:hover { border-color: var(--accent); background: #fff; transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .branch-btn strong { display: block; font-size: 13px; color: var(--navy); margin-bottom: 3px; }
+  .branch-btn span { font-size: 11.5px; color: var(--slate); line-height: 1.42; }
+
+  /* Tabs & Sliders */
+  .pill-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill-tab {
+    padding: 4.5px 11px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; color: var(--slate); font-family: var(--font-sans);
+    font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.14s ease;
+  }
+  .pill-tab:hover { border-color: var(--navy); color: var(--navy); }
+  .pill-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .control-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 7px; }
+  .control-label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--navy); }
+  .control-label .val { font-family: var(--font-mono); color: var(--accent); }
+  input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+
+  /* Tables */
+  .academic-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    background: #fff; border-radius: 9px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .academic-table th {
+    background: var(--navy); color: #fff; text-align: left;
+    padding: 7.5px 10px; font-weight: 700; font-size: 11.5px;
+  }
+  .academic-table td {
+    padding: 7.5px 10px; border-top: 1px solid var(--border);
+    color: var(--slate); vertical-align: top; line-height: 1.42;
+  }
+  .academic-table tr.hl td { background: var(--accent-soft); color: var(--navy); font-weight: 600; }
+
+  /* Hypothesis Accordion */
+  .hyp-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 11px; cursor: pointer; transition: all 0.14s ease;
+  }
+  .hyp-card:hover { border-color: var(--navy); background: var(--bg-tint); }
+  .hyp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hyp-code {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+    padding: 2px 6.5px; border-radius: 5px; background: var(--navy); color: #fff; flex-shrink: 0;
+  }
+  .hyp-code.ind { background: var(--indigo); }
+  .hyp-code.rq { background: var(--teal); }
+  .hyp-detail {
+    display: none; margin-top: 6px; padding-top: 6px;
+    border-top: 1px dashed var(--border); font-size: 11.5px; color: var(--slate); line-height: 1.48;
+  }
+  .hyp-card.open .hyp-detail { display: block; }
+
+  /* 6-Point Scale Controls (Slide 12) */
+  .likert-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 4.5px 0; border-bottom: 1px dashed var(--border); font-size: 11.5px;
+  }
+  .likert-item:last-child { border-bottom: none; }
+  .likert-btns { display: flex; gap: 3px; flex-shrink: 0; }
+  .likert-btn {
+    width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--border);
+    background: var(--bg-canvas); color: var(--navy);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .likert-btn:hover { border-color: var(--navy); }
+  .likert-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .likert-btn.active.indigo { background: var(--indigo); border-color: var(--indigo); }
+  .likert-btn.active.amber { background: var(--amber); border-color: var(--amber); }
+  .likert-btn.active.red { background: var(--accent); border-color: var(--accent); }
+  .likert-btn.active.teal { background: var(--teal); border-color: var(--teal); }
+
+  /* References */
+  .ref-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ref-search {
+    height: 30px; padding: 0 11px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: #fff;
+    font-family: var(--font-sans); font-size: 12px; color: var(--navy);
+    width: 210px; outline: none;
+  }
+  .ref-search:focus { border-color: var(--navy); }
+  .ref-scroll {
+    flex: 1; overflow-y: auto; padding-right: 6px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .ref-item {
+    background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--navy);
+    border-radius: 7px; padding: 8px 12px 8px 24px; text-indent: -12px;
+    font-size: 11.5px; line-height: 1.52; color: var(--navy);
+  }
+  .ref-item.hidden { display: none; }
+  .ref-cat {
+    display: inline-block; text-indent: 0; font-size: 9.5px; font-weight: 700;
+    padding: 1px 6px; border-radius: 4px; background: var(--bg-tint);
+    color: var(--navy-light); margin-left: 5px; vertical-align: middle;
+  }
+
+  /* Stat Tiles */
+  .stat-tile {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 11px; padding: 12px 14px; text-align: center;
+  }
+  .stat-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--navy); }
+  .stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  .toast {
+    position: absolute; bottom: 54px; left: 50%;
+    transform: translateX(-50%) translateY(14px);
+    background: var(--navy); color: #fff; font-size: 12px; font-weight: 600;
+    padding: 7px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: all 0.24s ease; z-index: 80; box-shadow: var(--shadow-md);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    .cover-layout, .grid-2, .grid-3, .grid-12, .grid-21, .flip-grid, .quiz-options { grid-template-columns: 1fr; }
+    .slide { padding: 14px 18px 10px; }
+    .kbd-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="viewport-shell">
+  <div class="stage" id="stage" role="application" aria-label="刷到的中國最新修訂稿互動式學術簡報">
+
+    <!-- Progress Bar -->
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="tool-btn" id="btnToc" title="開啟章節目錄 (M)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          章節目錄
+        </button>
+        <span class="chapter-pill" id="chapterPill">一、背景與情境</span>
+        <span class="topbar-title" id="topbarTitle">刷到的中國：最新修訂稿版互動簡報</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="tool-btn" id="btnHome" title="返回首頁 (Home)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          首頁
+        </button>
+        <button class="tool-btn" id="btnResetSlide" title="重新操作本頁互動">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          重置本頁
+        </button>
+        <button class="tool-btn accent-outline" id="btnResetAll" title="重置所有互動紀錄">全部重來</button>
+        <button class="tool-btn" id="btnFullscreen" title="切換全螢幕 (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          全螢幕
+        </button>
+      </div>
+    </header>
+
+    <!-- Chapter Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="toc-drawer" id="tocDrawer" aria-label="章節目錄">
+      <div class="toc-header">
+        <h2>簡報章節目錄（最新修訂稿｜16 頁）</h2>
+        <button class="toc-close" id="btnCloseToc" aria-label="關閉目錄">×</button>
+      </div>
+      <div class="toc-list" id="tocList"></div>
+    </aside>
+
+    <!-- Slides Container -->
+    <main class="slides-container" id="slidesContainer">
+
+      <!-- ==================== SLIDE 1: 封面頁 ==================== -->
+      <section class="slide active" data-chapter="一、背景與情境" data-title="封面：刷到的中國（最新修訂稿版）" data-tag="導覽">
+        <div class="cover-layout">
+          <div>
+            <div class="cover-badge">最新碩士論文修訂稿｜互動式學術簡報</div>
+            <h1 class="cover-main-title"><span>刷到</span>的中國</h1>
+            <p class="cover-sub">小紅書接觸程度、對中國好感與威脅感知之關係</p>
+            <p class="cover-en">Encountering China on Xiaohongshu: Platform Exposure, Favorability Toward China, and Perceived Threat From China</p>
+            <div class="upgrade-pills">
+              <span class="upgrade-pill">涵化理論 × 線上判斷上位框架</span>
+              <span class="upgrade-pill">限制前觀看頻率（U1）</span>
+              <span class="upgrade-pill">三類平行中介好感（M1–M9）</span>
+              <span class="upgrade-pill">六點量尺 × PROCESS Model 4</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="btn-primary" onclick="goToSlide(1)">開始互動簡報 →</button>
+              <button class="btn-secondary" onclick="openToc()">開啟章節目錄</button>
+              <button class="btn-secondary" onclick="goToSlide(15)">查閱參考文獻 (26)</button>
+            </div>
+          </div>
+          <div class="cover-meta-card">
+            <div class="meta-org">國防大學政治作戰學院新聞學系碩士班</div>
+            <div class="meta-row"><div class="meta-label">論文性質</div><div class="meta-value">碩士學位論文計畫修訂稿</div></div>
+            <div class="meta-row"><div class="meta-label">研究生</div><div class="meta-value">吳宛秝</div></div>
+            <div class="meta-row"><div class="meta-label">指導教授</div><div class="meta-value">周書羽 助理教授</div></div>
+            <div class="meta-row"><div class="meta-label">預計日期</div><div class="meta-value">中華民國 116 年 5 月</div></div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); display:flex; flex-wrap:wrap; gap:5px;">
+              <span class="mini-chip">13 張翻牌</span>
+              <span class="mini-chip">2 組分支情境</span>
+              <span class="mini-chip">3 題即時測驗</span>
+              <span class="mini-chip">4 組動態圖表</span>
+              <span class="mini-chip">單檔離線版</span>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>快捷鍵：<kbd>←</kbd><kbd>→</kbd> 切換頁面｜<kbd>M</kbd> 章節目錄｜<kbd>F</kbd> 全螢幕｜<kbd>Home</kbd> 回首頁</span>
+          <span>同步對齊最新 130 頁論文修訂稿</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: 研究背景與 2025–2026 限制情境 (3D翻牌) ==================== -->
+      <section class="slide" data-chapter="一、背景與情境" data-title="研究背景與 2025–2026 限制情境轉折" data-tag="翻牌">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">01｜第一章 緒論・研究背景與情境轉折</div>
+            <h2 class="slide-title">從生活「種草」到連線限制：為何改以 U1 為起點？</h2>
+            <p class="slide-subtitle">臺灣青年在滿足美妝與旅遊等日常需求時接觸對岸生活；而 2025 年底起實施的連線限制，改變了本研究的接觸測量基準。</p>
+          </div>
+          <span class="interactive-badge">互動翻牌：點擊三張卡片翻面</span>
+        </div>
+        <div class="slide-body">
+          <div class="flip-grid">
+            <div class="flip-card" data-flip-id="s2-1" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <div>
+                    <div class="flip-icon">1</div>
+                    <h3>生活風格與 300 萬用戶</h3>
+                    <p>小紅書以圖文並茂的「種草」分享見長，在臺用戶已逾 300 萬人且一年內增加上百萬人（內政部，2025）。</p>
+                  </div>
+                  <div class="flip-cue">點擊翻面看「主動搜尋 × 演算法」↻</div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="flip-back-tag">潘姿羽、吳家豪（2024）｜Hanusch &amp; Hanitzsch（2013）</div>
+                    <h4>觀看量不全然出於主動選擇</h4>
+                    <p>語言、膚色與氣候相近使美妝旅遊資訊具高度實用性；中國創作者擅長描繪「小日子」，加上精準推薦流，使青年即便未主動認識中國，仍長期累積中國日常印象。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-flip-id="s2-2" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--accent);">
+                  <div>
+                    <div class="flip-icon">2</div>
+                    <h3>2025/12 限制與無限期延長</h3>
+                    <p>2025/12/4 內政部依《詐欺犯罪危害防制條例》第 42 條發布停止解析及限制接取命令（原暫定一年）。</p>
+                  </div>
+                  <div class="flip-cue">點擊翻面看「2026/11/30 最新進展」↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#6B1E23 0%,#9A2C2A 100%);">
+                  <div>
+                    <div class="flip-back-tag">內政部（2025；2026）｜研究情境定位</div>
+                    <h4>2026/11/30 宣布不設結束日期</h4>
+                    <p>因涉 1,706 件詐騙、資安檢測 15 項均未合格且未回應海基會改善要求，限制措施持續實施。本研究<strong>不評估政策成效</strong>，而是將其視為施測情境的一部分。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-flip-id="s2-3" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--indigo);">
+                  <div>
+                    <div class="flip-icon" style="background:var(--indigo-soft); color:var(--indigo);">3</div>
+                    <h3>測量基準轉向：限制前半年（U1）</h3>
+                    <p>施測時「近三個月」完全落於限制期間內，近期觀看頻率僅反映是否設法繼續連線。</p>
+                  </div>
+                  <div class="flip-cue" style="color:var(--indigo);">點擊翻面看「最新指標配置」↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#252D63 0%,#434E9B 100%);">
+                  <div>
+                    <div class="flip-back-tag">接觸指標重構｜U1・U2・X1</div>
+                    <h4>以限制前累積使用為核心自變項</h4>
+                    <p>改以<strong>限制措施前半年（約 2025/6–11）觀看頻率（U1）</strong>為主要自變項，並以<strong>限制前使用年資（U2）</strong>與<strong>近三個月觀看頻率（X1）</strong>為補充指標，記錄限制前後使用全貌。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-tint" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span style="font-size:12.5px; color:var(--navy); font-weight:700;">既有本土研究缺口：陳靜君、鄭中堂（2025）合併多平台且聚焦假訊息辨識；莊伯仲（2025）提示一般印象與國族認同未必同步。</span>
+            <span class="mini-chip" id="s2FlipCount" style="background:#fff; border:1px solid var(--border);">已翻閱 0 / 3 張</span>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>資料來源：潘姿羽、吳家豪（2024）；內政部（2025, 2026）；陳靜君、鄭中堂（2025）；莊伯仲（2025）。</span>
+          <span>第 2 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 核心張力 + 情境模擬分支選擇 I ==================== -->
+      <section class="slide" data-chapter="一、背景與情境" data-title="核心張力：三類好感與威脅能並存嗎？" data-tag="情境模擬">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">02｜核心問題意識・「中國」的多重意涵</div>
+            <h2 class="slide-title">喜歡中國文化生活，會同時降低軍事戒心嗎？</h2>
+            <p class="slide-subtitle">最新修訂稿將「對中國好感」細分為<strong>人民、文化與生活、政府</strong>三個評價對象，釐清生活親近感與政經安全警覺的張力。</p>
+          </div>
+          <span class="interactive-badge">分支情境模擬：體驗態度分化</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <div class="scenario-panel" id="s3Scenario">
+              <div class="step-crumbs">
+                <span class="crumb active" id="s3Crumb1">步驟 1：選擇限制前使用習慣</span>
+                <span>→</span>
+                <span class="crumb" id="s3Crumb2">步驟 2：評估「中國」三個對象</span>
+                <span>→</span>
+                <span class="crumb" id="s3Crumb3">步驟 3：對應本研究設計</span>
+              </div>
+              <div id="s3StageContent" style="flex:1; display:flex; flex-direction:column; gap:9px;"></div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="card">
+                <div class="card-title"><span style="color:var(--indigo);">修訂關鍵 1</span> 拆解「中國」的混雜意涵</div>
+                <p class="card-text">若只問「你喜歡中國嗎？」，受訪者可能想到一般民眾、飲食旅遊，或中華人民共和國政府。Wang &amp; Cheng（2017）即發現對中國人民的負面看法減少，但對北京政府敵意判斷未變。</p>
+              </div>
+              <div class="card">
+                <div class="card-title"><span style="color:var(--accent);">修訂關鍵 2</span> 過去接觸如何連至當下？</div>
+                <p class="card-text">限制實施後接觸中斷或減少，但依<strong>涵化理論與線上判斷</strong>，過去反覆觀看時已逐步更新的評價可能留存於記憶中，並在填答時直接提取。</p>
+              </div>
+              <div class="card-accent">
+                <div class="card-title" style="color:var(--accent); font-size:13px;">本研究四大目的</div>
+                <p class="card-text" style="color:var(--navy); font-weight:600;">檢視 U1 → 三類好感（H1）、三類好感 → 軍事／經濟威脅（H2a/b）、經由三類好感之平行間接效果（H3a/b）與總／直接效果變化（RQ1），並記錄限制前後使用情形。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>理論動機來源：Wang &amp; Cheng (2017)；莊伯仲（2025）；論文第一章第二至三節。</span>
+          <span>第 3 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: 上位框架 涵化理論與線上判斷 (3D翻牌) ==================== -->
+      <section class="slide" data-chapter="二、理論升級" data-title="上位框架：涵化理論與線上判斷" data-tag="翻牌">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">03｜第二章第二節・Cultivation Theory &amp; On-line Judgment</div>
+            <h2 class="slide-title">涵化理論：為何過去累積接觸仍與當下評價相連？</h2>
+            <p class="slide-subtitle">以涵化理論為上位框架，並以 Shrum 等人（2011）二階涵化線上歷程模型，銜接限制前觀看頻率（U1）與目前態度。</p>
+          </div>
+          <span class="interactive-badge">互動翻牌：探索涵化三大核心</span>
+        </div>
+        <div class="slide-body">
+          <div class="flip-grid">
+            <div class="flip-card" data-flip-id="s4-1" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <div>
+                    <div class="flip-icon">涵</div>
+                    <h3>累積接觸與社群媒體涵化</h3>
+                    <p><strong>Gerbner &amp; Gross（1976）</strong>主張長期大量接觸媒介訊息系統，會使閱聽人對社會真實的判斷貼近媒介樣貌。</p>
+                  </div>
+                  <div class="flip-cue">點擊翻面看社群統合分析證據 ↻</div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="flip-back-tag">Hermann et al.（2023）｜66 個獨立樣本</div>
+                    <h4>社群媒體涵化整體效果量 .123</h4>
+                    <p>統合分析納入 460 個效果量，支持涵化觀點可延伸至社群媒體（年輕與亞洲樣本效果較大，測量特定內容較一般使用大）。本研究同時納入 <strong>X4、X5</strong> 探索性分析呼應此發現；另參考主流化與共鳴概念（Gerbner et al., 1980）。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-flip-id="s4-2" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--indigo);">
+                  <div>
+                    <div class="flip-icon" style="background:var(--indigo-soft); color:var(--indigo);">線</div>
+                    <h3>二階涵化與線上判斷</h3>
+                    <p>區分「記憶式判斷」與「線上判斷（on-line judgment）」（Hastie &amp; Park, 1986；Lodge et al., 1989）。</p>
+                  </div>
+                  <div class="flip-cue" style="color:var(--indigo);">點擊翻面看為何 U1 具延續性 ↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#252D63 0%,#434E9B 100%);">
+                  <div>
+                    <div class="flip-back-tag">Shrum（1995）；Shrum et al.（2011）</div>
+                    <h4>觀看當下逐次更新，作答直接提取</h4>
+                    <p>好感與威脅屬「二階涵化（態度與信念）」。依線上歷程模型，評價在觀看當下逐次形成，日後即使因限制減少接觸，已形成的評價仍未必消失，故能反映於施測作答（惟屬理論推論，仍須考量回憶誤差與時間間隔）。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-flip-id="s4-3" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--amber);">
+                  <div>
+                    <div class="flip-icon" style="background:var(--amber-soft); color:var(--amber);">界</div>
+                    <h3>使用動機與選擇性接觸</h3>
+                    <p><strong>使用與滿足（Katz et al., 1973）</strong>說明生活搜尋起點；但原本對中國較有好感者，是否也更常看小紅書？</p>
+                  </div>
+                  <div class="flip-cue" style="color:var(--amber);">點擊翻面看強化螺旋與限制 ↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#5C3A0E 0%,#8A5514 100%);">
+                  <div>
+                    <div class="flip-back-tag">Knobloch-Westerwick &amp; Meng (2009)；Slater (2015)</div>
+                    <h4>強化螺旋與缺乏內容分析之自覺</h4>
+                    <p>選擇性接觸與演算法推播使「接觸→好感」與「好感→接觸」可能並存（Slater, 2015）；且本研究未做小紅書訊息系統內容分析，僅依報導與受訪者自評（X6）間接描述，皆列為研究限制。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-tint" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span style="font-size:12.5px; color:var(--navy); font-weight:700;">華人實證線索：Tang et al.（2018）發現跨國娛樂節目具涵化關聯；楊佳蓁（2025）訪談臺灣大學生 TikTok 使用亦呈現涵化線索。</span>
+            <span class="mini-chip" id="s4FlipCount" style="background:#fff;">已翻閱 0 / 3 張</span>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>參考文獻：Gerbner &amp; Gross (1976)；Gerbner et al. (1980)；Hastie &amp; Park (1986)；Lodge et al. (1989)；Shrum et al. (2011)；Hermann et al. (2023)；Slater (2015)。</span>
+          <span>第 4 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: 涵化的內容機制 + 選擇題 I ==================== -->
+      <section class="slide" data-chapter="二、理論升級" data-title="涵化內容機制：媒介化接觸與單純曝光" data-tag="選擇題">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">04｜第二章第三節・涵化的內容機制</div>
+            <h2 class="slide-title">累積觀看經驗中，哪些內容可能連結好感？</h2>
+            <p class="slide-subtitle">精準界定層次邊界：本研究以「整體觀看頻率 U1」為自變項，故將媒介化接觸與單純曝光定位為<strong>解釋觀點</strong>，而非直接檢驗對象。</p>
+          </div>
+          <span class="interactive-badge">機制切換＋即時檢核題</span>
+        </div>
+        <div class="slide-body">
+          <div class="card" style="padding:12px 15px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+              <strong style="font-size:13px; color:var(--navy);">切換檢視三大內容機制來源：</strong>
+              <div class="pill-tabs" id="s5MechTabs">
+                <button class="pill-tab active" onclick="selectMech('mic', this)">① 媒介化跨群體接觸</button>
+                <button class="pill-tab" onclick="selectMech('culture', this)">② 跨境文化產品與軟性宣傳</button>
+                <button class="pill-tab" onclick="selectMech('mere', this)">③ 單純曝光效果（補充解釋）</button>
+              </div>
+            </div>
+            <div id="s5MechBody" class="card-tint" style="padding:10px 13px; font-size:12.5px; color:var(--navy); line-height:1.58;">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <!-- Quiz 1 -->
+          <div class="quiz-box" data-quiz-id="q1">
+            <div class="quiz-q">【即時概念檢核 1】在最新修訂稿中，為何研究者特別強調「媒介化跨群體接觸屬於解釋觀點，而不是直接檢驗對象」？</div>
+            <div class="quiz-options">
+              <button class="quiz-opt" onclick="answerQuiz('q1', 0, false, this)">A. 因為小紅書上完全沒有中國創作者分享日常生活</button>
+              <button class="quiz-opt" onclick="answerQuiz('q1', 1, true, this)">B. 因為主要自變項是「整體平台觀看頻率（U1）」，內含大量與人物無關的商品攻略，且未直接測量對中國人物的接觸或擬社會連結</button>
+              <button class="quiz-opt" onclick="answerQuiz('q1', 2, false, this)">C. 因為 Banas et al.（2020）的統合分析推翻了正向接觸降低偏見的假設</button>
+              <button class="quiz-opt" onclick="answerQuiz('q1', 3, false, this)">D. 因為單純曝光效果已證明反覆接觸只會增加偏見</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q1"></div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>參考文獻：Pettigrew &amp; Tropp (2006)；Schiappa et al. (2005)；Park (2012)；Wojcieszak &amp; Azrout (2016)；Neubaum et al. (2020)；Banas et al. (2020)；Chen (2025)；Liang &amp; McNamee (2026)；Zajonc (1968)。</span>
+          <span>第 5 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: 三類好感與情感捷思 (3D翻牌) ==================== -->
+      <section class="slide" data-chapter="二、理論升級" data-title="三類平行好感與情感捷思銜接" data-tag="翻牌">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">05｜第二章第四節・三類好感 × 情感捷思</div>
+            <h2 class="slide-title">從二階涵化到情感池：三類對中國好感如何運作？</h2>
+            <p class="slide-subtitle">將對中國好感拆為三個平行中介變項（共 9 題、不合併總分），並以情感捷思說明評價如何參與後續威脅判斷。</p>
+          </div>
+          <span class="interactive-badge">互動翻牌：檢視三類好感界定</span>
+        </div>
+        <div class="slide-body">
+          <div class="card-tint" style="padding:10px 14px; font-size:12.5px; color:var(--navy); line-height:1.52;">
+            <strong>理論整合橋樑（本研究原創銜接）：</strong>觀看時依二階涵化逐次更新的評價（Shrum et al., 2011），即成為記憶中的<strong>情感池（affect pool）與情感標記</strong>（Slovic et al., 2004）；面對複雜的兩岸風險判斷時，系統 1 可能透過<strong>屬性替代</strong>直接提取這份好惡線索（Finucane et al., 2000；Kahneman &amp; Frederick, 2002；Kahneman, 2023）。
+          </div>
+
+          <div class="flip-grid">
+            <div class="flip-card" data-flip-id="s6-m1" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--navy);">
+                  <div>
+                    <div class="flip-icon" style="background:var(--bg-tint); color:var(--navy);">民</div>
+                    <h3>對中國人民的好感</h3>
+                    <p><strong>題號：M1–M3</strong>（六點語意差異）<br>評價對象界定：一般中國民眾。</p>
+                  </div>
+                  <div class="flip-cue">點擊翻面看量尺與研究定位 ↻</div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="flip-back-tag">平行中介 1｜M1–M3（Crites et al., 1994）</div>
+                    <h4>最貼近群體人物印象層次</h4>
+                    <p>以「負面—正面」、「不喜歡—喜歡」、「不好—好」三題 1–6 分評量。可檢視日常觀看經驗是否主要透過對「一般中國人」的好感，連結或未連結至威脅判斷。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-flip-id="s6-m2" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--indigo);">
+                  <div>
+                    <div class="flip-icon" style="background:var(--indigo-soft); color:var(--indigo);">文</div>
+                    <h3>對中國文化與生活的好感</h3>
+                    <p><strong>題號：M4–M6</strong>（六點語意差異）<br>評價對象界定：飲食、生活方式、流行文化等。</p>
+                  </div>
+                  <div class="flip-cue" style="color:var(--indigo);">點擊翻面看與小紅書關聯 ↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#252D63 0%,#434E9B 100%);">
+                  <div>
+                    <div class="flip-back-tag">平行中介 2｜M4–M6（生活風格核心）</div>
+                    <h4>最直接承接小紅書種草生態</h4>
+                    <p>最貼合小紅書美妝、旅遊、飲食與城市日常內容。於認知試填將特別確認受訪者能否將「文化」與「生活」視為同一對象；EFA 若與人民無法區分則合併為「對中國社會的好感」。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-flip-id="s6-m3" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--accent);">
+                  <div>
+                    <div class="flip-icon">政</div>
+                    <h3>對中國政府的好感</h3>
+                    <p><strong>題號：M7–M9</strong>（六點語意差異）<br>評價對象界定：中華人民共和國政府及其政策。</p>
+                  </div>
+                  <div class="flip-cue">點擊翻面看對威脅判斷之關鍵性 ↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#6B1E23 0%,#9A2C2A 100%);">
+                  <div>
+                    <div class="flip-back-tag">平行中介 3｜M7–M9（政權層次）</div>
+                    <h4>檢驗是否為最強中介路徑</h4>
+                    <p>Wang &amp; Cheng（2017）指出對人民好感未必移轉至對北京政府判斷。透過平行中介與兩兩比較（pairwise contrasts），可直接檢驗三類好感中何者與軍事、經濟威脅關聯最顯著。</p>
+                  </div>
+                  <div class="flip-cue">翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>參考文獻：Crites et al. (1994)；Alhakami &amp; Slovic (1994)；Finucane et al. (2000)；Slovic et al. (2004)；Kahneman &amp; Frederick (2002)；Wang &amp; Cheng (2017)；Chang &amp; Park (2026)。</span>
+          <span>第 6 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: 群際威脅理論（更新 Ya3）(切換＋翻牌) ==================== -->
+      <section class="slide" data-chapter="二、理論升級" data-title="群際威脅理論：軍事與經濟現實性威脅" data-tag="翻牌">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">06｜第二章第五節・Intergroup Threat Theory</div>
+            <h2 class="slide-title">群際威脅感知：聚焦臺灣整體的現實性威脅</h2>
+            <p class="slide-subtitle">依 Stephan et al.（2009）區分現實性與象徵性威脅；最新修訂稿聚焦軍事與經濟兩類現實性群體威脅，並修訂 Ya3 題項。</p>
+          </div>
+          <span class="interactive-badge">概念對照＋雙構面翻牌</span>
+        </div>
+        <div class="slide-body">
+          <div class="card-tint" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong style="font-size:12.5px; color:var(--navy);">Stephan et al.（2009）兩類威脅區辨：</strong>
+              <div class="pill-tabs" id="s7ThreatTabs">
+                <button class="pill-tab active" onclick="setS7Threat('real', this)">現實性群體威脅（本研究測量）</button>
+                <button class="pill-tab" onclick="setS7Threat('sym', this)">象徵性群體威脅（不納入範圍）</button>
+                <button class="pill-tab" onclick="setS7Threat('meta', this)">Riek et al.（2006）統合證據</button>
+              </div>
+            </div>
+            <span id="s7ThreatDesc" style="font-size:12px; color:var(--navy); font-weight:600;">指向群體權力、資源與一般福祉之具體損害；本研究聚焦臺灣整體利益，不測量個人受害可能性。</span>
+          </div>
+
+          <div class="grid-2" style="flex:1; min-height:200px;">
+            <div class="flip-card" data-flip-id="s7-ya" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--accent);">
+                  <div>
+                    <div class="flip-icon">軍</div>
+                    <h3>軍事威脅感知（Ya1–Ya3）</h3>
+                    <p><strong>威脅來源：</strong>中國的軍事力量、周邊軍事活動與軍事行動（六點同意尺度 1–6）。</p>
+                    <p style="margin-top:5px; font-size:12px; color:var(--accent); font-weight:700;">★ 修訂亮點：Ya3 由「政治自主」改寫為「生命與財產安全」！</p>
+                  </div>
+                  <div class="flip-cue">點擊翻面檢視三題完整測量與改寫理由 ↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#6B1E23 0%,#9A2C2A 100%);">
+                  <div>
+                    <div class="flip-back-tag">Ya1–Ya3｜軍事威脅題項定案</div>
+                    <h4>聚焦具體安全與民生損害</h4>
+                    <p>・<strong>Ya1 國家安全</strong>：軍事力量對臺灣國家安全構成威脅<br>・<strong>Ya2 領土控制</strong>：周邊軍事活動對掌控自身領土構成威脅<br>・<strong>Ya3 生命財產安全</strong>：軍事行動對臺灣民眾生命與財產安全構成威脅（因政治自主未必屬軍事安全層面，故改寫以提升構面純度）</p>
+                  </div>
+                  <div class="flip-cue">點擊翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-flip-id="s7-yb" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-face flip-front" style="border-top-color:var(--teal);">
+                  <div>
+                    <div class="flip-icon" style="background:var(--teal-soft); color:var(--teal);">經</div>
+                    <h3>經濟威脅感知（Yb1–Yb3）</h3>
+                    <p><strong>威脅來源：</strong>中國的經濟影響力與經貿措施（六點同意尺度 1–6，與軍事分開計分）。</p>
+                    <p style="margin-top:5px; font-size:12px; color:var(--teal); font-weight:700;">★ 突破 Chang &amp; Park（2026）單題合問「軍事與經濟擔憂」之限制。</p>
+                  </div>
+                  <div class="flip-cue" style="color:var(--teal);">點擊翻面檢視三題完整測量構面 ↻</div>
+                </div>
+                <div class="flip-face flip-back" style="background:linear-gradient(155deg,#124A42 0%,#1D7A6E 100%);">
+                  <div>
+                    <div class="flip-back-tag">Yb1–Yb3｜經濟威脅題項定案</div>
+                    <h4>聚焦經貿自主與供應鏈風險</h4>
+                    <p>・<strong>Yb1 經濟自主</strong>：經濟影響力對臺灣自行決定經濟政策構成威脅<br>・<strong>Yb2 產業運作</strong>：經貿措施對臺灣產業正常運作構成威脅<br>・<strong>Yb3 物資取得</strong>：經濟影響力對臺灣重要物資穩定供應構成威脅</p>
+                  </div>
+                  <div class="flip-cue">點擊翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>參考文獻：Stephan et al. (1998, 2000, 2009)；Riek et al. (2006)；Chang &amp; Park (2026)。明確指出威脅來源與受損利益，非單純情緒「擔憂」。</span>
+          <span>第 7 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: 圖 3-1 研究架構 + 動態圖表 I（三類平行中介模擬器） ==================== -->
+      <section class="slide" data-chapter="三、架構假設" data-title="研究架構（圖 3-1）與平行中介模擬器" data-tag="動態圖表">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">07｜第三章第一節・圖 3-1 平行中介互動模擬</div>
+            <h2 class="slide-title">研究架構：U1 經由三類平行好感至兩類威脅感知</h2>
+            <p class="slide-subtitle">精準還原論文圖 3-1，拖曳右側滑桿模擬三條平行中介路徑（人民／文化生活／政府）對軍事與經濟威脅之特定間接效果差異。</p>
+          </div>
+          <span class="sim-disclaimer">※ 教學概念模擬示意，非實證統計數據</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <!-- Left: SVG Exact Figure 3-1 -->
+            <div class="card" style="padding:10px 13px; display:flex; flex-direction:column; justify-content:space-between;">
+              <svg viewBox="0 0 580 282" style="width:100%; height:auto; max-height:252px;">
+                <defs>
+                  <marker id="arN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#162644"/></marker>
+                  <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#C83E3B"/></marker>
+                  <marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#1D7A6E"/></marker>
+                  <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6A798E"/></marker>
+                </defs>
+
+                <!-- Direct Effect Dotted Top Line (RQ1) -->
+                <path d="M 76 112 L 76 18 L 498 18 L 498 52" fill="none" stroke="#6A798E" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#arG)"/>
+                <rect x="190" y="6" width="212" height="20" rx="5" fill="#FAF9F6" stroke="#D4CFC5"/>
+                <text x="296" y="19.5" text-anchor="middle" font-size="10" font-weight="700" fill="#475A75">直接效果 c'（RQ1；U1 對 Ya, Yb 分別估計）</text>
+
+                <!-- Parallel Mediators Group Header -->
+                <text x="292" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4A56A8">中介變項 M（三個平行中介）</text>
+
+                <!-- H1 Paths: U1 -> M1, M2, M3 -->
+                <path id="pA1" d="M 140 135 L 188 135 L 188 68 L 214 68" fill="none" stroke="#162644" stroke-width="2.4" marker-end="url(#arN)"/>
+                <path id="pA2" d="M 140 135 L 214 135" fill="none" stroke="#4A56A8" stroke-width="3.0" marker-end="url(#arN)"/>
+                <path id="pA3" d="M 140 135 L 188 135 L 188 202 L 214 202" fill="none" stroke="#B47119" stroke-width="1.8" marker-end="url(#arN)"/>
+                <text x="164" y="126" text-anchor="middle" font-size="10.5" font-weight="800" fill="#162644">H1 (+)</text>
+
+                <!-- H2a / H2b Bus Lines -->
+                <path id="pB1" d="M 368 68 L 402 68 L 402 184" fill="none" stroke="#162644" stroke-width="1.6"/>
+                <path id="pB2" d="M 368 135 L 402 135" fill="none" stroke="#4A56A8" stroke-width="1.8"/>
+                <path id="pB3" d="M 368 202 L 402 202 L 402 184" fill="none" stroke="#B47119" stroke-width="2.4"/>
+
+                <line x1="402" y1="84" x2="434" y2="84" stroke="#C83E3B" stroke-width="2.6" marker-end="url(#arR)"/>
+                <text x="418" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#C83E3B">H2a (−)</text>
+
+                <line x1="402" y1="184" x2="434" y2="184" stroke="#1D7A6E" stroke-width="2.6" marker-end="url(#arT)"/>
+                <text x="418" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#1D7A6E">H2b (−)</text>
+
+                <!-- Node U1 -->
+                <rect x="14" y="112" width="126" height="52" rx="9" fill="#162644"/>
+                <text x="77" y="133" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">限制前觀看頻率</text>
+                <text id="figU1" x="77" y="151" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#FBD38D">U1 = 4.0 / 5</text>
+
+                <!-- Mediator Nodes -->
+                <rect x="218" y="48" width="150" height="40" rx="8" fill="#EEF3F8" stroke="#162644" stroke-width="1.8"/>
+                <text x="293" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#162644">對中國人民的好感</text>
+                <text id="figM1" x="293" y="80" text-anchor="middle" font-size="10" font-family="monospace" fill="#475A75">M1–M3 = 3.85</text>
+
+                <rect x="218" y="115" width="150" height="40" rx="8" fill="#EFF1FC" stroke="#4A56A8" stroke-width="1.8"/>
+                <text x="293" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#4A56A8">對中國文化與生活好感</text>
+                <text id="figM2" x="293" y="147" text-anchor="middle" font-size="10" font-family="monospace" fill="#4A56A8">M4–M6 = 4.55</text>
+
+                <rect x="218" y="182" width="150" height="40" rx="8" fill="#FDF5E7" stroke="#B47119" stroke-width="1.8"/>
+                <text x="293" y="199" text-anchor="middle" font-size="11" font-weight="800" fill="#8C540F">對中國政府的好感</text>
+                <text id="figM3" x="293" y="214" text-anchor="middle" font-size="10" font-family="monospace" fill="#B47119">M7–M9 = 2.45</text>
+
+                <!-- Outcome Nodes -->
+                <rect x="438" y="56" width="128" height="54" rx="9" fill="#FDF0F0" stroke="#C83E3B" stroke-width="2"/>
+                <text x="502" y="79" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8A201E">軍事威脅感知</text>
+                <text id="figYa" x="502" y="97" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#C83E3B">Ya1–Ya3 = 4.68</text>
+
+                <rect x="438" y="156" width="128" height="54" rx="9" fill="#EBF7F5" stroke="#1D7A6E" stroke-width="2"/>
+                <text x="502" y="179" text-anchor="middle" font-size="11.5" font-weight="800" fill="#124A42">經濟威脅感知</text>
+                <text id="figYb" x="502" y="197" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1D7A6E">Yb1–Yb3 = 4.22</text>
+
+                <!-- Bottom Control & Supplementary Boxes -->
+                <rect x="14" y="238" width="354" height="36" rx="6" fill="#F2F0EB" stroke="#CFCAC0"/>
+                <text x="191" y="253" text-anchor="middle" font-size="9.5" font-weight="800" fill="#162644">控制變項：年齡、性別、教育程度、政黨傾向、政治興趣</text>
+                <text x="191" y="267" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475A75">國族認同（C12）、國防與兩岸新聞接觸、赴中國經驗</text>
+
+                <rect x="380" y="238" width="186" height="36" rx="6" fill="#FAF9F6" stroke="#8C99AB" stroke-dasharray="4,3"/>
+                <text x="473" y="253" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475A75">補充與探索性分析指標</text>
+                <text x="473" y="267" text-anchor="middle" font-size="9.5" font-family="monospace" font-weight="700" fill="#475A75">U2、X1、X4、X5</text>
+              </svg>
+
+              <div class="pill-tabs" id="s8Presets" style="margin-top:4px;">
+                <button class="pill-tab active" onclick="applyS8Preset('diff', this)">預設：好感分化（文化高、政府低）</button>
+                <button class="pill-tab" onclick="applyS8Preset('govDom', this)">情境 B：政府好感主導中介</button>
+                <button class="pill-tab" onclick="applyS8Preset('spill', this)">情境 C：文化生活大幅溢出</button>
+              </div>
+            </div>
+
+            <!-- Right: Sliders + 3 Specific Indirect Effects Chart -->
+            <div class="card" style="padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="card-title" style="font-size:13px; margin-bottom:7px;">三條平行路徑參數調整</div>
+                <div class="control-row">
+                  <div class="control-label"><span>限制前觀看頻率 U1（1–5）</span><span class="val" id="oU1">4.0</span></div>
+                  <input type="range" id="rU1" min="1" max="5" step="0.5" value="4.0" oninput="updateS8()">
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>U1 → 人民好感斜率（a1）</span><span class="val" id="oA1">+0.35</span></div>
+                  <input type="range" id="rA1" min="0" max="0.7" step="0.05" value="0.35" oninput="updateS8()">
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>U1 → 文化生活好感斜率（a2）</span><span class="val" id="oA2">+0.55</span></div>
+                  <input type="range" id="rA2" min="0" max="0.7" step="0.05" value="0.55" oninput="updateS8()">
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>U1 → 政府好感斜率（a3）</span><span class="val" id="oA3">+0.15</span></div>
+                  <input type="range" id="rA3" min="0" max="0.7" step="0.05" value="0.15" oninput="updateS8()">
+                </div>
+                <div class="control-row" style="margin-bottom:4px;">
+                  <div class="control-label"><span>政府好感對威脅之敏感度（b3）</span><span class="val" id="oB3">-0.55</span></div>
+                  <input type="range" id="rB3" min="-0.75" max="0" step="0.05" value="-0.55" oninput="updateS8()">
+                </div>
+              </div>
+
+              <div style="border-top:1px solid var(--border); padding-top:7px;">
+                <div style="font-size:11.5px; font-weight:800; color:var(--navy); margin-bottom:4px;">特定間接效果比較（H3a 軍事：aᵢ × bᵢ）</div>
+                <svg viewBox="0 0 320 82" style="width:100%; height:auto;">
+                  <line x1="175" y1="4" x2="175" y2="74" stroke="#B8B2A6" stroke-dasharray="3,2"/>
+                  <text x="6" y="20" font-size="10.5" font-weight="700" fill="#162644">經由人民</text>
+                  <rect id="bInd1" x="140" y="10" width="35" height="13" rx="3" fill="#162644"/>
+                  <text id="tInd1" x="181" y="20" font-size="10.5" font-family="monospace" font-weight="800" fill="#162644">−0.070</text>
+
+                  <text x="6" y="44" font-size="10.5" font-weight="700" fill="#4A56A8">經由文化生活</text>
+                  <rect id="bInd2" x="130" y="34" width="45" height="13" rx="3" fill="#4A56A8"/>
+                  <text id="tInd2" x="181" y="44" font-size="10.5" font-family="monospace" font-weight="800" fill="#4A56A8">−0.110</text>
+
+                  <text x="6" y="68" font-size="10.5" font-weight="700" fill="#B47119">經由中國政府</text>
+                  <rect id="bInd3" x="135" y="58" width="40" height="13" rx="3" fill="#B47119"/>
+                  <text id="tInd3" x="181" y="68" font-size="10.5" font-family="monospace" font-weight="800" fill="#B47119">−0.083</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>對齊論文圖 3-1（第 64 頁）：H3a、H3b 檢驗 U1 分別經三類好感對 Ya、Yb 之特定間接效果（−）。</span>
+          <span>第 8 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: 表 3-1 研究假設與研究問題 + 選擇題 II ==================== -->
+      <section class="slide" data-chapter="三、架構假設" data-title="研究假設與研究問題（表 3-1 定案）" data-tag="選擇題">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">08｜表 3-1 研究假設與研究問題整理表</div>
+            <h2 class="slide-title">正式假設（H1–H3b）與研究問題（RQ1）</h2>
+            <p class="slide-subtitle">點擊各項卡片展開模型設定與判讀標準；間接效果因兩段關係皆具理論預期方向，最新稿改以正式假設 H3a、H3b 陳述。</p>
+          </div>
+          <span class="interactive-badge">展開對照＋隨堂測驗</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div class="hyp-card" onclick="toggleHyp(this)">
+                <div class="hyp-head">
+                  <div style="display:flex; align-items:center; gap:7px;"><span class="hyp-code">H1</span><strong style="font-size:12.5px;">U1 越高，對中國三類好感分別越高（正向）</strong></div>
+                  <span style="font-size:10.5px; color:var(--muted);">展開 ▾</span>
+                </div>
+                <div class="hyp-detail">多元迴歸（<em>a</em> 路徑）：以 U1 與控制變項分別預測人民、文化生活、政府三類好感；因兩模型中介方程式相同，<em>a</em> 路徑僅需報告一次。</div>
+              </div>
+              <div class="hyp-card" onclick="toggleHyp(this)">
+                <div class="hyp-head">
+                  <div style="display:flex; align-items:center; gap:7px;"><span class="hyp-code">H2a</span><strong style="font-size:12.5px;">對中國三類好感越高，軍事威脅感知越低（負向）</strong></div>
+                  <span style="font-size:10.5px; color:var(--muted);">展開 ▾</span>
+                </div>
+                <div class="hyp-detail">多元迴歸（<em>b</em> 路徑）：同時投入三類好感、U1 與控制變項預測 Ya，藉此比較控制彼此後哪一類好感的關聯較明顯。</div>
+              </div>
+              <div class="hyp-card" onclick="toggleHyp(this)">
+                <div class="hyp-head">
+                  <div style="display:flex; align-items:center; gap:7px;"><span class="hyp-code">H2b</span><strong style="font-size:12.5px;">對中國三類好感越高，經濟威脅感知越低（負向）</strong></div>
+                  <span style="font-size:10.5px; color:var(--muted);">展開 ▾</span>
+                </div>
+                <div class="hyp-detail">多元迴歸（<em>b</em> 路徑）：同時投入三類好感、U1 與控制變項預測 Yb，各類好感係數為負且達顯著即獲支持。</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div class="hyp-card" onclick="toggleHyp(this)">
+                <div class="hyp-head">
+                  <div style="display:flex; align-items:center; gap:7px;"><span class="hyp-code ind">H3a</span><strong style="font-size:12.5px;">U1 分別經三類好感，與軍事威脅具負向間接效果</strong></div>
+                  <span style="font-size:10.5px; color:var(--muted);">展開 ▾</span>
+                </div>
+                <div class="hyp-detail">PROCESS Model 4（5,000 次拔靴法）：各特定間接效果（<em>a</em>×<em>b</em>）之 95% 百分位信賴區間不含 0 且為負；並以 pairwise contrasts 比較三條間接效果大小。</div>
+              </div>
+              <div class="hyp-card" onclick="toggleHyp(this)">
+                <div class="hyp-head">
+                  <div style="display:flex; align-items:center; gap:7px;"><span class="hyp-code ind">H3b</span><strong style="font-size:12.5px;">U1 分別經三類好感，與經濟威脅具負向間接效果</strong></div>
+                  <span style="font-size:10.5px; color:var(--muted);">展開 ▾</span>
+                </div>
+                <div class="hyp-detail">同 H3a 估計程序，依變項換為 Yb；檢驗間接效果時不以總效果顯著為前提（Hayes, 2009），且僅解讀為橫斷統計關聯（Maxwell &amp; Cole, 2007）。</div>
+              </div>
+              <div class="hyp-card" onclick="toggleHyp(this)">
+                <div class="hyp-head">
+                  <div style="display:flex; align-items:center; gap:7px;"><span class="hyp-code rq">RQ1</span><strong style="font-size:12.5px;">U1 與軍事／經濟威脅關聯？納入好感後變化？</strong></div>
+                  <span style="font-size:10.5px; color:var(--muted);">展開 ▾</span>
+                </div>
+                <div class="hyp-detail">兩步驟估計總效果（<em>c</em>）與納入三類好感後之直接效果（<em>c</em>'），比較兩者方向、大小與信賴區間（未預設方向）。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz 2 -->
+          <div class="quiz-box" data-quiz-id="q2">
+            <div class="quiz-q">【即時概念檢核 2】在 PROCESS Model 4 平行中介模型中，納入「間接效果兩兩比較（pairwise contrasts，Hayes, 2022）」的主要分析目的為何？</div>
+            <div class="quiz-options">
+              <button class="quiz-opt" onclick="answerQuiz('q2', 0, false, this)">A. 檢驗三類好感能否合併為單一總分</button>
+              <button class="quiz-opt" onclick="answerQuiz('q2', 1, true, this)">B. 比較「人民、文化與生活、政府」三條特定間接效果的差值 95% 信賴區間是否不含 0，以說明哪一類好感的中介連結較大</button>
+              <button class="quiz-opt" onclick="answerQuiz('q2', 2, false, this)">C. 取代總效果（c）與直接效果（c'）的迴歸分析</button>
+              <button class="quiz-opt" onclick="answerQuiz('q2', 3, false, this)">D. 證明限制措施實施前後具有因果政策成效</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q2"></div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>資料來源：論文表 3-1（第 65–66 頁）與表 3-8（第 102–103 頁）；Hayes (2009, 2022)。</span>
+          <span>第 9 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: 調查執行、表 3-3 四組使用經驗與跳答模擬 (分支選擇 II) ==================== -->
+      <section class="slide" data-chapter="四、方法與測量" data-title="調查執行、跳答與表 3-3 使用經驗分組" data-tag="分支模擬">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">09｜第三章第二至三節・表 3-3 使用經驗分組與跳答邏輯</div>
+            <h2 class="slide-title">問卷跳答決策樹與四組使用經驗模擬</h2>
+            <p class="slide-subtitle">限定 18–29 歲現居臺灣青年（不含海外留學生）；採固定題序，並依 U1 與 X1 劃分四組使用經驗（不稱自然實驗）。</p>
+          </div>
+          <span class="interactive-badge">分支模擬：即時判定表 3-3 組別</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-21" style="flex:1;">
+            <div style="display:flex; flex-direction:column; gap:9px;">
+              <table class="academic-table">
+                <thead>
+                  <tr><th style="width:118px;">表 3-3 組別</th><th>判斷條件（U1 × X1）</th></tr>
+                </thead>
+                <tbody>
+                  <tr id="grpRow-never"><td><strong>從未使用</strong></td><td>U1＝從來沒有 且 X1＝從來沒有</td></tr>
+                  <tr id="grpRow-stopped"><td><strong>曾使用、近三個月未觀看</strong></td><td>U1≠從來沒有 且 X1＝從來沒有</td></tr>
+                  <tr id="grpRow-cont"><td><strong>持續使用</strong></td><td>U1≠從來沒有 且 X1≠從來沒有</td></tr>
+                  <tr id="grpRow-post"><td><strong>限制後才開始使用</strong></td><td>U1＝從來沒有 且 X1≠從來沒有</td></tr>
+                </tbody>
+              </table>
+              <div class="card-tint" style="font-size:12px; color:var(--navy); line-height:1.5;">
+                <strong>固定題序與分組邊界：</strong>所有受訪者依序填答（先三對象評價 M1–M9 → 再軍事 Ya → 後經濟 Yb）；因分組屬受訪者自行選擇，僅供描述與補充比較，<strong>不視為自然實驗</strong>。
+              </div>
+            </div>
+
+            <!-- Interactive S10 Decision Tree -->
+            <div class="scenario-panel">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <strong style="font-size:13px; color:var(--navy);">受訪者跳答與自動分組模擬器</strong>
+                <button class="tool-btn" onclick="resetS10Sim()" style="height:25px; font-size:11px;">重新模擬</button>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px;">
+                <div id="s10B1" class="card-tint" style="padding:7px 9px; border-color:var(--accent);">
+                  <div style="font-size:10px; font-weight:800; color:var(--accent);">STEP 1｜A1 &amp; A2</div>
+                  <div id="s10T1" style="font-size:11.5px; font-weight:700; margin-top:2px;">資格篩選</div>
+                </div>
+                <div id="s10B2" class="card-tint" style="padding:7px 9px; opacity:0.5;">
+                  <div style="font-size:10px; font-weight:800; color:var(--indigo);">STEP 2｜U1 → U2</div>
+                  <div id="s10T2" style="font-size:11.5px; font-weight:700; margin-top:2px;">限制前接觸</div>
+                </div>
+                <div id="s10B3" class="card-tint" style="padding:7px 9px; opacity:0.5;">
+                  <div style="font-size:10px; font-weight:800; color:var(--teal);">STEP 3｜X1 跳答</div>
+                  <div id="s10T3" style="font-size:11.5px; font-weight:700; margin-top:2px;">近三個月與分組</div>
+                </div>
+              </div>
+              <div id="s10SimArea" style="flex:1; display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>對齊論文表 3-3（第 77 頁）與附錄問卷跳答規則（第 117–118 頁）：U1=從來沒有時，U2 自動帶入未曾使用；X1=從來沒有時，略過 X2–X8 直跳 X9。</span>
+          <span>第 10 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: 小紅書接觸指標（表 3-2）× 動態圖表 II ==================== -->
+      <section class="slide" data-chapter="四、方法與測量" data-title="接觸指標光譜（表 3-2：U1 / U2 / X1 / X4 / X5）" data-tag="動態圖表">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">10｜表 3-2 小紅書使用經驗與接觸程度題項</div>
+            <h2 class="slide-title">兩段回溯期 × 五大接觸指標動態剖析</h2>
+            <p class="slide-subtitle">最新修訂稿精簡刪除原 U4、接取方式與 X4a，保留 U1、U2、X1 及探索性內容題 X4（生活娛樂）與 X5（時事政軍）。</p>
+          </div>
+          <span class="interactive-badge">動態圖表：切換四種使用歷程</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <div style="display:flex; flex-direction:column; gap:9px;">
+              <table class="academic-table">
+                <thead>
+                  <tr><th style="width:54px;">題號</th><th>測量內容（表 3-2 定案）</th><th style="width:94px;">分析角色</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="hl"><td><strong>U1</strong></td><td>限制前半年（2025/6–11）觀看頻率（1–5）</td><td><strong>主要自變項</strong></td></tr>
+                  <tr><td><strong>U2</strong></td><td>首次使用至 2025/12 經過時間跨度（6 選項）</td><td>補充指標</td></tr>
+                  <tr><td><strong>X1</strong></td><td>過去三個月觀看頻率（1–5）</td><td>補充、跳答</td></tr>
+                  <tr><td><strong>X4</strong></td><td>近三個月中國相關<strong>生活娛樂</strong>內容（美食旅遊美妝）</td><td>描述、探索</td></tr>
+                  <tr><td><strong>X5</strong></td><td>近三個月中國相關<strong>時事、政治或軍事</strong>內容</td><td>描述、探索</td></tr>
+                </tbody>
+              </table>
+              <div class="card-tint" style="font-size:12px; color:var(--navy); line-height:1.48;">
+                另以 <strong>X2–X3</strong>（每週天數／當日時間）、<strong>X6</strong>（中國內容正負面呈現）、<strong>X7–X8</strong>（搜尋與互動）與 <strong>X9</strong>（平台外轉貼接觸）完整描繪使用行為。
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="card-title" style="font-size:13px;">四類青年接觸剖面圖（點選切換）</div>
+                <div class="pill-tabs" id="s11Tabs" style="margin-bottom:8px;">
+                  <button class="pill-tab active" onclick="setS11Profile('cont', this)">持續重度生活型</button>
+                  <button class="pill-tab" onclick="setS11Profile('stop', this)">限制後停用型</button>
+                  <button class="pill-tab" onclick="setS11Profile('pol', this)">時事關注型</button>
+                  <button class="pill-tab" onclick="setS11Profile('never', this)">從未使用者</button>
+                </div>
+
+                <svg viewBox="0 0 360 164" style="width:100%; height:auto;">
+                  <line x1="94" y1="10" x2="94" y2="142" stroke="#D0CAC0"/>
+                  <line x1="146" y1="10" x2="146" y2="142" stroke="#ECE8E0" stroke-dasharray="3,3"/>
+                  <line x1="198" y1="10" x2="198" y2="142" stroke="#ECE8E0" stroke-dasharray="3,3"/>
+                  <line x1="250" y1="10" x2="250" y2="142" stroke="#ECE8E0" stroke-dasharray="3,3"/>
+                  <line x1="302" y1="10" x2="302" y2="142" stroke="#ECE8E0" stroke-dasharray="3,3"/>
+                  <text x="94" y="156" text-anchor="middle" font-size="9.5" fill="#6A798E">1</text>
+                  <text x="146" y="156" text-anchor="middle" font-size="9.5" fill="#6A798E">2</text>
+                  <text x="198" y="156" text-anchor="middle" font-size="9.5" fill="#6A798E">3</text>
+                  <text x="250" y="156" text-anchor="middle" font-size="9.5" fill="#6A798E">4</text>
+                  <text x="302" y="156" text-anchor="middle" font-size="9.5" fill="#6A798E">5</text>
+
+                  <text x="86" y="27" text-anchor="end" font-size="11" font-weight="800" fill="#162644">U1 限制前頻率</text>
+                  <rect id="pbU1" x="94" y="15" width="208" height="16" rx="4" fill="#162644" style="transition:width 0.32s ease;"/>
+                  <text id="pvU1" x="308" y="27" font-size="11" font-family="monospace" font-weight="800" fill="#162644">5</text>
+
+                  <text x="86" y="54" text-anchor="end" font-size="11" font-weight="700" fill="#2B4570">U2 使用年資</text>
+                  <rect id="pbU2" x="94" y="42" width="156" height="16" rx="4" fill="#475A75" style="transition:width 0.32s ease;"/>
+                  <text id="pvU2" x="256" y="54" font-size="11" font-family="monospace" font-weight="800" fill="#475A75">4</text>
+
+                  <text x="86" y="81" text-anchor="end" font-size="11" font-weight="700" fill="#1D7A6E">X1 近三月頻率</text>
+                  <rect id="pbX1" x="94" y="69" width="156" height="16" rx="4" fill="#1D7A6E" style="transition:width 0.32s ease;"/>
+                  <text id="pvX1" x="256" y="81" font-size="11" font-family="monospace" font-weight="800" fill="#1D7A6E">4</text>
+
+                  <text x="86" y="108" text-anchor="end" font-size="11" font-weight="700" fill="#4A56A8">X4 生活娛樂</text>
+                  <rect id="pbX4" x="94" y="96" width="208" height="16" rx="4" fill="#4A56A8" style="transition:width 0.32s ease;"/>
+                  <text id="pvX4" x="308" y="108" font-size="11" font-family="monospace" font-weight="800" fill="#4A56A8">5</text>
+
+                  <text x="86" y="135" text-anchor="end" font-size="11" font-weight="700" fill="#C83E3B">X5 時事政軍</text>
+                  <rect id="pbX5" x="94" y="123" width="52" height="16" rx="4" fill="#C83E3B" style="transition:width 0.32s ease;"/>
+                  <text id="pvX5" x="152" y="135" font-size="11" font-family="monospace" font-weight="800" fill="#C83E3B">2</text>
+                </svg>
+              </div>
+              <div id="s11Note" style="font-size:11.5px; color:var(--navy); background:var(--bg-tint); padding:7px 10px; border-radius:7px; line-height:1.48;">
+                <strong>持續重度生活型：</strong>限制前即高頻使用（U1=5），近三個月仍持續接觸中國生活娛樂內容（X4=5），時事政軍接觸低（X5=2）。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>資料來源：論文表 3-2（第 74–76 頁）；U1、X1 改編自國防安全研究院（2023）問卷第 8 題。</span>
+          <span>第 11 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: 六點量表互動試填（表 3-4 & 3-5）× 動態圖表 III ==================== -->
+      <section class="slide" data-chapter="四、方法與測量" data-title="六點量表試填：三類好感與兩類威脅剖面" data-tag="動態圖表">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">11｜表 3-4 與表 3-5・六點無中間項量表（理論中點 3.5）</div>
+            <h2 class="slide-title">體驗六點量尺：觀察三類好感與威脅的分化狀態</h2>
+            <p class="slide-subtitle">點擊左側 1–6 分按鈕試填（不設中間位置），右側即時呈現「人民 / 文化生活 / 政府」三類好感與「軍事 / 經濟」威脅剖面圖。</p>
+          </div>
+          <span class="interactive-badge">互動量表：即時對照中點 3.5</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <!-- Left: Compact 6-point interactive form -->
+            <div class="card" style="overflow-y:auto; padding:10px 14px; display:flex; flex-direction:column; gap:7px;">
+              <div>
+                <div style="font-size:11.5px; font-weight:800; color:var(--navy);">① 對中國人民的好感（M1–M3｜1負面/不喜歡/不好 ～ 6正面/喜歡/好）</div>
+                <div class="likert-item"><span>人民：負面—正面 / 喜歡 / 好（代表分）</span><div class="likert-btns" data-g="m1"></div></div>
+              </div>
+              <div>
+                <div style="font-size:11.5px; font-weight:800; color:var(--indigo);">② 對中國文化與生活的好感（M4–M6｜飲食、生活方式、流行文化）</div>
+                <div class="likert-item"><span>文化與生活：負面—正面 / 喜歡 / 好</span><div class="likert-btns" data-g="m2"></div></div>
+              </div>
+              <div>
+                <div style="font-size:11.5px; font-weight:800; color:var(--amber);">③ 對中國政府的好感（M7–M9｜中華人民共和國政府及其政策）</div>
+                <div class="likert-item"><span>中國政府：負面—正面 / 喜歡 / 好</span><div class="likert-btns" data-g="m3"></div></div>
+              </div>
+              <div style="border-top:1px solid var(--border); padding-top:5px;">
+                <div style="font-size:11.5px; font-weight:800; color:var(--accent);">④ 軍事威脅感知（Ya1–Ya3｜1非常不同意 ～ 6非常同意）</div>
+                <div class="likert-item"><span>Ya1 國家安全 ｜ Ya2 領土控制</span><div class="likert-btns" data-g="ya1"></div></div>
+                <div class="likert-item"><span>Ya3 <strong>民眾生命與財產安全</strong>（修訂題）</span><div class="likert-btns" data-g="ya3"></div></div>
+              </div>
+              <div>
+                <div style="font-size:11.5px; font-weight:800; color:var(--teal);">⑤ 經濟威脅感知（Yb1–Yb3｜1非常不同意 ～ 6非常同意）</div>
+                <div class="likert-item"><span>Yb1 經濟自主 ｜ Yb2 產業運作</span><div class="likert-btns" data-g="yb1"></div></div>
+                <div class="likert-item"><span>Yb3 重要物資穩定供應</span><div class="likert-btns" data-g="yb3"></div></div>
+              </div>
+            </div>
+
+            <!-- Right: Live 5-Construct Bar Profile vs Midpoint 3.5 -->
+            <div class="card" style="padding:12px 15px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="card-title" style="font-size:13px;">五構面即時對照圖（虛線 = 六點尺度理論中點 3.5）</div>
+                <svg viewBox="0 0 340 198" style="width:100%; height:auto;">
+                  <!-- Axis labels 1..6 (x: 92..302, step 42) -->
+                  <line x1="92" y1="12" x2="92" y2="174" stroke="#CFCAC0"/>
+                  <line x1="197" y1="8" x2="197" y2="176" stroke="#C83E3B" stroke-width="1.4" stroke-dasharray="4,3"/>
+                  <text x="197" y="191" text-anchor="middle" font-size="9.5" font-weight="800" fill="#C83E3B">中點 3.5</text>
+                  <text x="92" y="191" text-anchor="middle" font-size="9.5" fill="#6A798E">1.0</text>
+                  <text x="302" y="191" text-anchor="middle" font-size="9.5" fill="#6A798E">6.0</text>
+
+                  <!-- 5 Horizontal Bars -->
+                  <text x="84" y="32" text-anchor="end" font-size="11" font-weight="800" fill="#162644">人民好感</text>
+                  <rect id="gbM1" x="92" y="19" width="126" height="18" rx="4" fill="#162644" style="transition:width 0.25s ease;"/>
+                  <text id="gtM1" x="224" y="32" font-size="11" font-family="monospace" font-weight="800" fill="#162644">4.0</text>
+
+                  <text x="84" y="64" text-anchor="end" font-size="11" font-weight="800" fill="#4A56A8">文化生活好感</text>
+                  <rect id="gbM2" x="92" y="51" width="168" height="18" rx="4" fill="#4A56A8" style="transition:width 0.25s ease;"/>
+                  <text id="gtM2" x="266" y="64" font-size="11" font-family="monospace" font-weight="800" fill="#4A56A8">5.0</text>
+
+                  <text x="84" y="96" text-anchor="end" font-size="11" font-weight="800" fill="#B47119">政府好感</text>
+                  <rect id="gbM3" x="92" y="83" width="42" height="18" rx="4" fill="#B47119" style="transition:width 0.25s ease;"/>
+                  <text id="gtM3" x="140" y="96" font-size="11" font-family="monospace" font-weight="800" fill="#B47119">2.0</text>
+
+                  <line x1="20" y1="111" x2="320" y2="111" stroke="#E2DFD7" stroke-dasharray="2,2"/>
+
+                  <text x="84" y="134" text-anchor="end" font-size="11" font-weight="800" fill="#C83E3B">軍事威脅 Ya</text>
+                  <rect id="gbYa" x="92" y="121" width="189" height="18" rx="4" fill="#C83E3B" style="transition:width 0.25s ease;"/>
+                  <text id="gtYa" x="287" y="134" font-size="11" font-family="monospace" font-weight="800" fill="#C83E3B">5.5</text>
+
+                  <text x="84" y="166" text-anchor="end" font-size="11" font-weight="800" fill="#1D7A6E">經濟威脅 Yb</text>
+                  <rect id="gbYb" x="92" y="153" width="147" height="18" rx="4" fill="#1D7A6E" style="transition:width 0.25s ease;"/>
+                  <text id="gtYb" x="245" y="166" font-size="11" font-family="monospace" font-weight="800" fill="#1D7A6E">4.5</text>
+                </svg>
+              </div>
+              <div id="s12Insight" style="font-size:11.5px; color:var(--navy); background:var(--bg-subtle); padding:7px 10px; border-radius:7px; line-height:1.48;">
+                <strong>典型分化型態：</strong>文化與生活好感（5.0）顯著高於中點 3.5，但政府好感偏低（2.0）且軍事威脅高（5.5），具體呈現為何不能把三類好感合併為單一分數！
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>資料來源：論文表 3-4（第 80–81 頁）與表 3-5（第 83–84 頁）；Crites et al. (1994)；Stephan et al. (2009)。</span>
+          <span>第 12 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: 控制變項、前測與 15 題 EFA + 選擇題 III ==================== -->
+      <section class="slide" data-chapter="四、方法與測量" data-title="控制變項、前測時程與 15 題 EFA 檢查" data-tag="選擇題">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">12｜表 3-6 控制變項、前測與測量品質控管</div>
+            <h2 class="slide-title">控制變項擴充、前測與 15 題五構面 EFA</h2>
+            <p class="slide-subtitle">新增政大選研中心國族認同（C12）控制；預計 2027 年 1 月底前完成認知試填與 30 人預試，並為 15 題 EFA 預設處置備案。</p>
+          </div>
+          <span class="interactive-badge">控制架構＋隨堂檢核題</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card" style="padding:12px 15px;">
+              <div class="card-title" style="font-size:13.5px;">表 3-6 控制變項與補充平台</div>
+              <p class="card-text" style="line-height:1.6;">
+                ・<strong>人口背景</strong>：年齡（A1）、性別（C1）、教育程度（C2）、主要身分（C3 僅描述）<br>
+                ・<strong>政治態度</strong>：政黨傾向（C4，改編 TEDS2024-T）、政治興趣（C5）、<strong style="color:var(--accent);">國族認同（C12，政大選研中心臺灣人／中國人認同，分列不知道與不願回答）</strong><br>
+                ・<strong>資訊與赴中經驗</strong>：國防兩岸新聞（C6）、赴中次數（C7，不含港澳轉機）、曾連住六個月以上（C8）<br>
+                ・<strong>補充控制</strong>：抖音／TikTok（C9）、微博（C10）、嗶哩嗶哩（C11）
+              </p>
+            </div>
+            <div class="card" style="padding:12px 15px;">
+              <div class="card-title" style="font-size:13.5px;">樣本力、前測與 15 題測量檢查</div>
+              <p class="card-text" style="line-height:1.6;">
+                ・<strong>樣本數估算</strong>：依 Fritz &amp; MacKinnon（2007），若 a、b 路徑皆為小效果，百分位拔靴法約需 558 人達 .80 檢定力。<br>
+                ・<strong>二階段前測（2027/1 底前）</strong>：5–8 人認知試填（核對 U1 回憶、三對象界定、Ya3 整體威脅、六點無中點負擔）➜ 30 人網路預試（填答時間、3 與 4 分集中度）；提供 20 名 100 元超商電子禮券抽獎（Email 分開保存）。<br>
+                ・<strong>15 題 EFA ＋ Cronbach's α</strong>：檢驗 M1–M9、Ya1–Ya3、Yb1–Yb3 能否區分為 <strong>5 個構面</strong>（KMO 與 Bartlett 檢定）。
+              </p>
+            </div>
+          </div>
+
+          <!-- Quiz 3 -->
+          <div class="quiz-box" data-quiz-id="q3">
+            <div class="quiz-q">【即時概念檢核 3】正式資料進行 15 題探索性因素分析（EFA）時，若資料結果顯示「對中國人民」與「對中國文化與生活」兩組題項無法區分，本研究預先設定的處理原則為何？</div>
+            <div class="quiz-options">
+              <button class="quiz-opt" onclick="answerQuiz('q3', 0, false, this)">A. 直接把全部 15 題（包含軍事與經濟威脅）合併為單一總分</button>
+              <button class="quiz-opt" onclick="answerQuiz('q3', 1, true, this)">B. 將兩組好感合併為「對中國社會的好感」，主模型改以兩個平行中介變項估計；但若軍事與經濟無法區分，則不自行合併總分</button>
+              <button class="quiz-opt" onclick="answerQuiz('q3', 2, false, this)">C. 刪除全部好感題項，放棄檢驗所有中介假設</button>
+              <button class="quiz-opt" onclick="answerQuiz('q3', 3, false, this)">D. 強制保留五構面假設，忽略 EFA 因素負荷量檢驗結果</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q3"></div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>資料來源：論文表 3-6（第 88–89 頁）、第 93–100 頁；Fritz &amp; MacKinnon (2007)；國立政治大學選舉研究中心（2026）；臺灣選舉與民主化調查（2024）。</span>
+          <span>第 13 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: PROCESS Model 4、兩兩比較與六大研究限制 (動態圖表 IV + 翻牌) ==================== -->
+      <section class="slide" data-chapter="四、方法與測量" data-title="PROCESS Model 4 平行中介與六大研究限制" data-tag="動態圖表">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">13｜第三章第五節・SPSS PROCESS Model 4 與研究限制</div>
+            <h2 class="slide-title">平行中介拔靴檢定、穩健性分析與六大推論限制</h2>
+            <p class="slide-subtitle">以 SPSS PROCESS Model 4 估計三條平行特定間接效果（5,000 次拔靴法）及兩兩比較，並誠實標註六項橫斷研究邊界。</p>
+          </div>
+          <span class="sim-disclaimer">※ 森林圖為拔靴判讀教學示意，非實證數據</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <!-- Left: Interactive Bootstrap CI Forest Plot for 3 Parallel Mediators -->
+            <div class="card" style="padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="card-title" style="font-size:13px;">三條平行特定間接效果 × 95% 拔靴 CI 判讀切換</div>
+                <div class="pill-tabs" id="s14Tabs" style="margin-bottom:8px;">
+                  <button class="pill-tab active" onclick="setS14Mode('ya', this)">主模型：軍事威脅 Ya</button>
+                  <button class="pill-tab" onclick="setS14Mode('yb', this)">主模型：經濟威脅 Yb</button>
+                  <button class="pill-tab" onclick="setS14Mode('contrast', this)">兩兩比較 (Pairwise)</button>
+                  <button class="pill-tab" onclick="setS14Mode('supp', this)">補充：控他平台／U2</button>
+                </div>
+
+                <svg viewBox="0 0 380 156" style="width:100%; height:auto;">
+                  <line x1="278" y1="10" x2="278" y2="132" stroke="#C83E3B" stroke-width="1.5" stroke-dasharray="4,3"/>
+                  <text x="278" y="147" text-anchor="middle" font-size="10" font-weight="800" fill="#C83E3B">0（無效線）</text>
+                  <text x="115" y="147" text-anchor="middle" font-size="9.5" fill="#6A798E">← 負向間接效果 / 差值 (−)</text>
+
+                  <!-- Line 1 -->
+                  <text id="ciL1Lbl" x="6" y="37" font-size="11" font-weight="800" fill="#162644">經由人民</text>
+                  <line id="ciL1" x1="185" y1="33" x2="262" y2="33" stroke="#162644" stroke-width="3.6" stroke-linecap="round" style="transition:all 0.32s ease;"/>
+                  <circle id="ciD1" cx="223" cy="33" r="5.5" fill="#162644" stroke="#fff" stroke-width="1.8" style="transition:all 0.32s ease;"/>
+                  <text id="ciT1" x="223" y="20" text-anchor="middle" font-size="9.5" font-family="monospace" font-weight="700" fill="#162644">95% CI [−0.13, −0.02]</text>
+
+                  <!-- Line 2 -->
+                  <text id="ciL2Lbl" x="6" y="79" font-size="11" font-weight="800" fill="#4A56A8">經由文化生活</text>
+                  <line id="ciL2" x1="145" y1="75" x2="232" y2="75" stroke="#4A56A8" stroke-width="3.6" stroke-linecap="round" style="transition:all 0.32s ease;"/>
+                  <circle id="ciD2" cx="188" cy="75" r="5.5" fill="#4A56A8" stroke="#fff" stroke-width="1.8" style="transition:all 0.32s ease;"/>
+                  <text id="ciT2" x="188" y="62" text-anchor="middle" font-size="9.5" font-family="monospace" font-weight="700" fill="#4A56A8">95% CI [−0.19, −0.06]</text>
+
+                  <!-- Line 3 -->
+                  <text id="ciL3Lbl" x="6" y="121" font-size="11" font-weight="800" fill="#B47119">經由中國政府</text>
+                  <line id="ciL3" x1="118" y1="117" x2="205" y2="117" stroke="#B47119" stroke-width="3.6" stroke-linecap="round" style="transition:all 0.32s ease;"/>
+                  <circle id="ciD3" cx="161" cy="117" r="5.5" fill="#B47119" stroke="#fff" stroke-width="1.8" style="transition:all 0.32s ease;"/>
+                  <text id="ciT3" x="161" y="104" text-anchor="middle" font-size="9.5" font-family="monospace" font-weight="700" fill="#B47119">95% CI [−0.23, −0.10]</text>
+                </svg>
+              </div>
+              <div id="s14Note" style="font-size:11.5px; color:var(--navy); background:var(--bg-tint); padding:7px 10px; border-radius:7px; line-height:1.48;">
+                <strong>主模型（軍事威脅 Ya）：</strong>PROCESS Model 4 同時放入三類平行中介，各別估計特定間接效果；95% CI 不包含 0 且為負即支持 H3a（不以總效果顯著為前提，Hayes, 2009）。
+              </div>
+            </div>
+
+            <!-- Right: Honest Limitations (2 Flip Cards covering all 6 limitations) -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="flip-card" data-flip-id="s14-lim1" onclick="toggleFlip(this)" style="min-height:118px; flex:1;">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front" style="padding:12px 14px; border-top-color:var(--amber);">
+                    <div>
+                      <strong style="font-size:13px; color:var(--amber);">研究限制 I｜推論與測量邊界（第 1–3 項）</strong>
+                      <p style="font-size:12px; margin-top:4px;">橫斷設計、平均分數迴歸、U1 回溯記憶與固定題序有哪些推論界線？</p>
+                    </div>
+                    <div class="flip-cue" style="color:var(--amber);">點擊翻面檢視三項限制 ↻</div>
+                  </div>
+                  <div class="flip-face flip-back" style="padding:12px 14px; background:linear-gradient(155deg,#5C3A0E 0%,#8A5514 100%);">
+                    <div>
+                      <div class="flip-back-tag">推論與測量限制（第 106–107 頁）</div>
+                      <p style="font-size:11.5px;">① 平均分數未納測量誤差，且<strong>橫斷資料無法確立因果或排除反向關係</strong>（Maxwell &amp; Cole, 2007；Slater, 2015）。<br>② U1 回溯一年前情形具<strong>回憶誤差</strong>。<br>③ 採<strong>固定題序</strong>（先評價後威脅），無法排除題序效應。</p>
+                    </div>
+                    <div class="flip-cue">翻回正面 ↺</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flip-card" data-flip-id="s14-lim2" onclick="toggleFlip(this)" style="min-height:118px; flex:1;">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front" style="padding:12px 14px; border-top-color:var(--navy);">
+                    <div>
+                      <strong style="font-size:13px; color:var(--navy);">研究限制 II｜內容、分組與樣本邊界（第 4–6 項）</strong>
+                      <p style="font-size:12px; margin-top:4px;">涵化內容分析缺口、刪除停用原因題（U4）與排除海外留學生帶來什麼限制？</p>
+                    </div>
+                    <div class="flip-cue">點擊翻面檢視三項限制 ↻</div>
+                  </div>
+                  <div class="flip-face flip-back" style="padding:12px 14px;">
+                    <div>
+                      <div class="flip-back-tag">內容與樣本邊界（第 107 頁）</div>
+                      <p style="font-size:11.5px;">④ 未進行<strong>訊息系統內容分析</strong>，僅依報導與自評 X6 間接推論。<br>⑤ 刪除 U4 後無法區分「因資安／政治顧慮主動停用」與其他停用原因。<br>⑥ <strong>便利抽樣且限現居臺灣青年</strong>，不可推論至全體青年或海外留學生。</p>
+                    </div>
+                    <div class="flip-cue">翻回正面 ↺</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>參考文獻：Hayes (2009, 2022)；Hayes et al. (2017)；Maxwell &amp; Cole (2007)；Slater (2015)。探索性分析另檢視 X4、X5 取代 U1。</span>
+          <span>第 14 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: 修訂亮點總結與互動儀表板 ==================== -->
+      <section class="slide" data-chapter="五、總結文獻" data-title="修訂稿總結與互動學習儀表板" data-tag="總結">
+        <div class="slide-head">
+          <div>
+            <div class="slide-kicker">14｜研究架構總覽與互動紀錄</div>
+            <h2 class="slide-title">最新修訂稿核心貢獻總結｜敬請指教</h2>
+            <p class="slide-subtitle">整合涵化理論、線上判斷與三類平行好感中介，回應兩岸社群接觸與威脅感知之學術與實務提問。</p>
+          </div>
+          <span class="interactive-badge">互動探索總覽</span>
+        </div>
+        <div class="slide-body" style="justify-content:space-between;">
+          <div class="card" style="background:linear-gradient(135deg, #162644 0%, #2B4570 100%); color:#fff; padding:16px 20px;">
+            <div style="display:grid; grid-template-columns:1fr auto 1.25fr auto 1fr; align-items:center; gap:10px; text-align:center;">
+              <div style="background:rgba(255,255,255,0.1); padding:11px; border-radius:10px;">
+                <div style="font-size:10.5px; color:#FBD38D; font-weight:700;">涵化 × 線上判斷</div>
+                <div style="font-size:14.5px; font-weight:800; margin-top:2px;">限制前觀看頻率 (U1)</div>
+                <div style="font-size:10.5px; opacity:0.86; margin-top:2px;">輔以 U2 / X1 / X4 / X5</div>
+              </div>
+              <div style="font-size:19px; font-weight:900; color:#FBD38D;">→</div>
+              <div style="background:rgba(255,255,255,0.13); padding:11px; border-radius:10px; border:1px solid rgba(251,211,141,0.45);">
+                <div style="font-size:10.5px; color:#9AE6B4; font-weight:700;">三類平行中介（六點量尺）</div>
+                <div style="font-size:14px; font-weight:800; margin-top:2px;">人民・文化生活・政府好感</div>
+                <div style="font-size:10.5px; opacity:0.86; margin-top:2px;">M1–M9 不合併｜情感捷思銜接</div>
+              </div>
+              <div style="font-size:19px; font-weight:900; color:#FBD38D;">→</div>
+              <div style="background:rgba(255,255,255,0.1); padding:11px; border-radius:10px;">
+                <div style="font-size:10.5px; color:#FEB2B2; font-weight:700;">現實性群體威脅</div>
+                <div style="font-size:14.5px; font-weight:800; margin-top:2px;">軍事 (Ya) ／ 經濟 (Yb)</div>
+                <div style="font-size:10.5px; opacity:0.86; margin-top:2px;">PROCESS Model 4 ＋兩兩比較</div>
+              </div>
+            </div>
+            <div style="margin-top:12px; padding-top:9px; border-top:1px solid rgba(255,255,255,0.18); display:flex; justify-content:space-between; font-size:12px;">
+              <span>國防大學政治作戰學院新聞學系碩士班｜研究生：<strong>吳宛秝</strong></span>
+              <span>指導教授：<strong>周書羽 助理教授</strong>｜預計 2027/1 底前完成預試</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:7px;">本次互動探索完成度</div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:11px;">
+              <div class="stat-tile"><div class="stat-val" id="statFlips">0 / 13</div><div class="stat-lbl">互動翻牌已翻閱</div></div>
+              <div class="stat-tile"><div class="stat-val" id="statQuiz" style="color:var(--teal);">0 / 3</div><div class="stat-lbl">即時測驗答對</div></div>
+              <div class="stat-tile"><div class="stat-val" id="statScenario" style="color:var(--accent);">0 / 2</div><div class="stat-lbl">分支情境模擬完成</div></div>
+              <div class="stat-tile"><div class="stat-val" id="statCharts" style="color:var(--indigo);">0 / 4</div><div class="stat-lbl">動態圖表已操作</div></div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
+            <button class="btn-primary" onclick="goToSlide(15)">查閱完整參考文獻 (26) →</button>
+            <button class="btn-secondary" onclick="goToSlide(0)">返回首頁</button>
+            <button class="btn-secondary" style="border-color:var(--accent); color:var(--accent);" onclick="resetAllInteractions()">全部重新操作</button>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>感謝指教！點選下一頁可依主題或關鍵字檢索本論文修訂稿之完整 APA 第七版參考文獻。</span>
+          <span>第 15 頁</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: 參考文獻（26 筆核實書目 + 分類與搜尋） ==================== -->
+      <section class="slide" data-chapter="五、總結文獻" data-title="參考文獻與學術引用（APA 第七版）" data-tag="文獻">
+        <div class="slide-head" style="margin-bottom:8px;">
+          <div>
+            <div class="slide-kicker">15｜References・APA 第七版（核對原稿第 108–116 頁）</div>
+            <h2 class="slide-title">參考文獻清單</h2>
+          </div>
+          <input type="text" class="ref-search" id="refSearch" placeholder="搜尋作者、年份或關鍵字..." oninput="applyRefFilters()">
+        </div>
+        <div class="slide-body" style="min-height:0; gap:8px;">
+          <div class="pill-tabs" id="refFilterTabs">
+            <button class="pill-tab active" onclick="setRefCat('all', this)">全部 (26)</button>
+            <button class="pill-tab" onclick="setRefCat('bg', this)">背景與調查</button>
+            <button class="pill-tab" onclick="setRefCat('cult', this)">涵化與線上判斷</button>
+            <button class="pill-tab" onclick="setRefCat('contact', this)">媒介化接觸與曝光</button>
+            <button class="pill-tab" onclick="setRefCat('affect', this)">情感捷思</button>
+            <button class="pill-tab" onclick="setRefCat('threat', this)">群際威脅</button>
+            <button class="pill-tab" onclick="setRefCat('method', this)">測量與方法</button>
+          </div>
+          <div class="ref-scroll" id="refList">
+            <div class="ref-item" data-cat="bg">內政部（2025年12月4日）。內政部守護民眾資訊安全　對涉詐高風險 APP 發布暫行措施［新聞稿］。https://www.moi.gov.tw/News_Content.aspx?n=4&amp;s=334958 <span class="ref-cat">背景與調查</span></div>
+            <div class="ref-item" data-cat="bg">莊伯仲（2025年12月14日）。【奔騰思潮】先別緊張：小紅書的影響，暫時只在「吃喝玩樂」。梅花新聞網。https://www.i-meihua.com/Article/Detail/39346 <span class="ref-cat">背景與調查</span></div>
+            <div class="ref-item" data-cat="bg method">國立政治大學選舉研究中心（2026）。重要政治態度分佈趨勢圖資料研究方法說明。https://esc.nccu.edu.tw/upload/44/doc/6962/重要政治態度分佈趨勢圖資料研究方法說明(methodology)202606.pdf <span class="ref-cat">背景・方法</span></div>
+            <div class="ref-item" data-cat="bg method">國防安全研究院（2023）。台灣國防安全民意調查：國防資訊接收與分享網路調查（2023年第2波調查）［問卷］。https://indsr.org.tw/uploads/indsr/files/202308/488bf57f-0b77-482e-99f0-b5ba139c0b10.pdf <span class="ref-cat">背景・方法</span></div>
+            <div class="ref-item" data-cat="bg">陳靜君、鄭中堂（2025）。紅色社群媒體來襲！中國數位威權主義的假訊息操弄如何影響臺灣 Z 世代。<em>臺灣傳播學刊</em>，47，111–149。https://doi.org/10.6195/TJOC.202506_(47).0003 <span class="ref-cat">背景與調查</span></div>
+            <div class="ref-item" data-cat="bg cult">楊佳蓁（2025）。<em>台灣大學生對中國銳實力的感知：以 TikTok 為例</em>〔碩士論文，國立臺灣大學〕。臺灣大學學術典藏。 <span class="ref-cat">背景・涵化</span></div>
+            <div class="ref-item" data-cat="bg method">臺灣選舉與民主化調查（2024）。2024 年總統與立法委員選舉電訪案（TEDS2024-T）：政黨偏好［問卷題目］。https://teds.nccu.edu.tw/ <span class="ref-cat">背景・方法</span></div>
+            <div class="ref-item" data-cat="bg">潘姿羽、吳家豪（2024年8月12日）。小紅書 TikTok 在台灣 1／中國小紅書披流行外衣　精準演算法讓台灣年輕人不設防。中央社。https://www.cna.com.tw/news/aipl/202408120047.aspx <span class="ref-cat">背景與調查</span></div>
+            <div class="ref-item" data-cat="contact">Banas, J. A., Bessarabova, E., &amp; Massey, Z. B. (2020). Meta-analysis on mediated contact and prejudice. <em>Human Communication Research</em>, 46(2–3), 120–160. https://doi.org/10.1093/hcr/hqaa004 <span class="ref-cat">媒介化接觸</span></div>
+            <div class="ref-item" data-cat="affect threat">Chang, K., &amp; Park, J. (2026). Who fears which great power? Symmetric and asymmetric threat perceptions in East Asia. <em>Research &amp; Politics</em>, 13(2), Article 20531680261455997. https://doi.org/10.1177/20531680261455997 <span class="ref-cat">情感捷思・威脅</span></div>
+            <div class="ref-item" data-cat="contact">Chen, G. (2025). Parasocial but meaningful: Exposure to foreign culture encourages pro-outsider attitudes. <em>International Journal of Intercultural Relations</em>, 105, Article 102147. https://doi.org/10.1016/j.ijintrel.2025.102147 <span class="ref-cat">媒介化接觸</span></div>
+            <div class="ref-item" data-cat="method affect">Crites, S. L., Jr., Fabrigar, L. R., &amp; Petty, R. E. (1994). Measuring the affective and cognitive properties of attitudes: Conceptual and methodological issues. <em>Personality and Social Psychology Bulletin</em>, 20(6), 619–634. https://doi.org/10.1177/0146167294206001 <span class="ref-cat">測量與方法</span></div>
+            <div class="ref-item" data-cat="affect">Finucane, M. L., Alhakami, A., Slovic, P., &amp; Johnson, S. M. (2000). The affect heuristic in judgments of risks and benefits. <em>Journal of Behavioral Decision Making</em>, 13(1), 1–17. https://doi.org/10.1002/(SICI)1099-0771(200001/03)13:1&lt;1::AID-BDM333&gt;3.0.CO;2-S <span class="ref-cat">情感捷思</span></div>
+            <div class="ref-item" data-cat="method">Fritz, M. S., &amp; MacKinnon, D. P. (2007). Required sample size to detect the mediated effect. <em>Psychological Science</em>, 18(3), 233–239. https://doi.org/10.1111/j.1467-9280.2007.01882.x <span class="ref-cat">測量與方法</span></div>
+            <div class="ref-item" data-cat="cult">Gerbner, G., &amp; Gross, L. (1976). Living with television: The violence profile. <em>Journal of Communication</em>, 26(2), 172–199. https://doi.org/10.1111/j.1460-2466.1976.tb01397.x <span class="ref-cat">涵化與線上判斷</span></div>
+            <div class="ref-item" data-cat="cult">Hastie, R., &amp; Park, B. (1986). The relationship between memory and judgment depends on whether the judgment task is memory-based or on-line. <em>Psychological Review</em>, 93(3), 258–268. https://doi.org/10.1037/0033-295X.93.3.258 <span class="ref-cat">涵化與線上判斷</span></div>
+            <div class="ref-item" data-cat="method">Hayes, A. F. (2022). <em>Introduction to mediation, moderation, and conditional process analysis: A regression-based approach</em> (3rd ed.). Guilford Press.（亦引 Hayes, 2009；Hayes et al., 2017） <span class="ref-cat">測量與方法</span></div>
+            <div class="ref-item" data-cat="cult">Hermann, E., Morgan, M., &amp; Shanahan, J. (2023). Cultivation and social media: A meta-analysis. <em>New Media &amp; Society</em>, 25(9), 2492–2511. https://doi.org/10.1177/14614448231180257 <span class="ref-cat">涵化與線上判斷</span></div>
+            <div class="ref-item" data-cat="affect">Kahneman, D., &amp; Frederick, S. (2002). Representativeness revisited: Attribute substitution in intuitive judgment. In T. Gilovich et al. (Eds.), <em>Heuristics and biases</em> (pp. 49–81). Cambridge University Press.（亦引 Kahneman, 2023） <span class="ref-cat">情感捷思</span></div>
+            <div class="ref-item" data-cat="cult contact">Liang, S., &amp; McNamee, L. (2026). Authoritarian persuasion at home and abroad: The partial effectiveness of foreign influencers in propaganda work. <em>Comparative Political Studies</em>. https://doi.org/10.1177/00104140261431834 <span class="ref-cat">涵化・接觸</span></div>
+            <div class="ref-item" data-cat="method">Maxwell, S. E., &amp; Cole, D. A. (2007). Bias in cross-sectional analyses of longitudinal mediation. <em>Psychological Methods</em>, 12(1), 23–44. https://doi.org/10.1037/1082-989X.12.1.23 <span class="ref-cat">測量與方法</span></div>
+            <div class="ref-item" data-cat="contact">Park, S.-Y. (2012). Mediated intergroup contact: Concept explication, synthesis, and application. <em>Mass Communication and Society</em>, 15(1), 136–159. https://doi.org/10.1080/15205436.2011.558804 <span class="ref-cat">媒介化接觸</span></div>
+            <div class="ref-item" data-cat="cult">Shrum, L. J., Lee, J., Burroughs, J. E., &amp; Rindfleisch, A. (2011). An online process model of second-order cultivation effects: How television cultivates materialism and its consequences for life satisfaction. <em>Human Communication Research</em>, 37(1), 34–57. https://doi.org/10.1111/j.1468-2958.2010.01392.x <span class="ref-cat">涵化與線上判斷</span></div>
+            <div class="ref-item" data-cat="cult method">Slater, M. D. (2015). Reinforcing spirals model: Conceptualizing the relationship between media content exposure and the development and maintenance of attitudes. <em>Media Psychology</em>, 18(3), 370–395. https://doi.org/10.1080/15213269.2014.897236 <span class="ref-cat">涵化・方法</span></div>
+            <div class="ref-item" data-cat="affect">Slovic, P., Finucane, M. L., Peters, E., &amp; MacGregor, D. G. (2004). Risk as analysis and risk as feelings: Some thoughts about affect, reason, risk, and rationality. <em>Risk Analysis</em>, 24(2), 311–322. https://doi.org/10.1111/j.0272-4332.2004.00433.x <span class="ref-cat">情感捷思</span></div>
+            <div class="ref-item" data-cat="threat">Stephan, W. G., Ybarra, O., &amp; Rios Morrison, K. (2009). Intergroup threat theory. In T. D. Nelson (Ed.), <em>Handbook of prejudice, stereotyping, and discrimination</em> (pp. 43–60). Psychology Press.（亦引 Riek et al., 2006；Wang &amp; Cheng, 2017；Zajonc, 1968） <span class="ref-cat">群際威脅</span></div>
+          </div>
+        </div>
+        <div class="slide-citation">
+          <span>所有書目均逐筆核對論文修訂稿原典（第 108–116 頁）；單一離線 HTML 檔支援跨裝置即時演示。</span>
+          <span>第 16 頁</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="bottombar">
+      <div class="nav-group">
+        <button class="nav-arrow" id="btnPrev" aria-label="上一頁">← 上一頁</button>
+        <button class="nav-arrow" id="btnNext" aria-label="下一頁">下一頁 →</button>
+      </div>
+      <div class="page-dots" id="pageDots" aria-label="頁面切換"></div>
+      <div class="nav-group">
+        <span class="kbd-hint"><kbd>←</kbd><kbd>→</kbd> 換頁・<kbd>M</kbd> 目錄・<kbd>F</kbd> 全螢幕</span>
+        <span class="page-counter" id="pageCounter">01 / 16</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides = slides.length;
+  let current = 0;
+  let activeRefCat = 'all';
+
+  const state = {
+    flippedIds: new Set(),
+    quizzes: { q1: null, q2: null, q3: null },
+    scenarios: { s3: false, s10: false },
+    chartsTouched: new Set(),
+    s3Step: 1, s3A: null, s3B: null,
+    s10Step: 1, s10U1: null, s10X1: null,
+    s12: { m1: 4, m2: 5, m3: 2, ya1: 5, ya3: 6, yb1: 4, yb3: 5 }
+  };
+
+  const progressFill = document.getElementById('progressFill');
+  const chapterPill = document.getElementById('chapterPill');
+  const topbarTitle = document.getElementById('topbarTitle');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const pageDots = document.getElementById('pageDots');
+  const tocDrawer = document.getElementById('tocDrawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const tocList = document.getElementById('tocList');
+  const toastEl = document.getElementById('toast');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+
+  function buildNavigation() {
+    pageDots.innerHTML = '';
+    slides.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'dot-btn' + (i === 0 ? ' active' : '');
+      b.title = `${String(i + 1).padStart(2, '0')} ${s.dataset.title}`;
+      b.onclick = () => goToSlide(i);
+      pageDots.appendChild(b);
+    });
+    renderToc();
+  }
+
+  function isSlideDone(idx) {
+    if (idx === 1) return ['s2-1','s2-2','s2-3'].some(id => state.flippedIds.has(id));
+    if (idx === 2) return state.scenarios.s3;
+    if (idx === 3) return ['s4-1','s4-2','s4-3'].some(id => state.flippedIds.has(id));
+    if (idx === 4) return state.quizzes.q1 !== null;
+    if (idx === 5) return ['s6-m1','s6-m2','s6-m3'].some(id => state.flippedIds.has(id));
+    if (idx === 6) return ['s7-ya','s7-yb'].some(id => state.flippedIds.has(id));
+    if (idx === 7) return state.chartsTouched.has('s8');
+    if (idx === 8) return state.quizzes.q2 !== null;
+    if (idx === 9) return state.scenarios.s10;
+    if (idx === 10) return state.chartsTouched.has('s11');
+    if (idx === 11) return state.chartsTouched.has('s12');
+    if (idx === 12) return state.quizzes.q3 !== null;
+    if (idx === 13) return state.chartsTouched.has('s14') || state.flippedIds.has('s14-lim1') || state.flippedIds.has('s14-lim2');
+    return false;
+  }
+
+  function renderToc() {
+    const groups = [];
+    slides.forEach((s, i) => {
+      const ch = s.dataset.chapter;
+      let g = groups.find(x => x.name === ch);
+      if (!g) { g = { name: ch, items: [] }; groups.push(g); }
+      g.items.push({ idx: i, title: s.dataset.title, tag: s.dataset.tag });
+    });
+    tocList.innerHTML = '';
+    groups.forEach(g => {
+      const sec = document.createElement('div');
+      sec.className = 'toc-chapter';
+      const lbl = document.createElement('div');
+      lbl.className = 'toc-chapter-label';
+      lbl.textContent = g.name;
+      sec.appendChild(lbl);
+      g.items.forEach(it => {
+        const btn = document.createElement('button');
+        btn.className = 'toc-item' + (it.idx === current ? ' active' : '');
+        btn.onclick = () => { goToSlide(it.idx); closeToc(); };
+        const done = isSlideDone(it.idx);
+        btn.innerHTML = `
+          <span class="toc-num">${String(it.idx + 1).padStart(2, '0')}</span>
+          <span class="toc-name">${it.title}</span>
+          <span class="toc-tag ${done ? 'done' : ''}">${done ? '✓ 已互動' : it.tag}</span>
+        `;
+        sec.appendChild(btn);
+      });
+      tocList.appendChild(sec);
+    });
+  }
+
+  window.goToSlide = function(idx) {
+    if (idx < 0 || idx >= totalSlides) return;
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev-exit');
+      if (i < idx) s.classList.add('prev-exit');
+    });
+    current = idx;
+    slides[current].classList.add('active');
+    slides[current].scrollTop = 0;
+
+    progressFill.style.width = (((current + 1) / totalSlides) * 100).toFixed(2) + '%';
+    chapterPill.textContent = slides[current].dataset.chapter;
+    topbarTitle.textContent = slides[current].dataset.title;
+    pageCounter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === totalSlides - 1;
+
+    Array.from(pageDots.children).forEach((d, i) => d.classList.toggle('active', i === current));
+    renderToc();
+    updateStats();
+  };
+
+  window.openToc = function() { renderToc(); tocDrawer.classList.add('open'); drawerBackdrop.classList.add('open'); };
+  window.closeToc = function() { tocDrawer.classList.remove('open'); drawerBackdrop.classList.remove('open'); };
+
+  document.getElementById('btnToc').onclick = () => tocDrawer.classList.contains('open') ? closeToc() : openToc();
+  document.getElementById('btnCloseToc').onclick = closeToc;
+  drawerBackdrop.onclick = closeToc;
+  document.getElementById('btnHome').onclick = () => { goToSlide(0); showToast('已返回首頁'); };
+  btnPrev.onclick = () => goToSlide(current - 1);
+  btnNext.onclick = () => goToSlide(current + 1);
+  document.getElementById('btnFullscreen').onclick = toggleFullscreen;
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => showToast('瀏覽器限制全螢幕，可按 F11'));
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goToSlide(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goToSlide(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
+    else if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides - 1); }
+    else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); tocDrawer.classList.contains('open') ? closeToc() : openToc(); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+    else if (e.key === 'Escape') { closeToc(); }
+  });
+
+  // ==================== FLIP CARDS ====================
+  window.toggleFlip = function(el) {
+    el.classList.toggle('flipped');
+    if (el.classList.contains('flipped')) state.flippedIds.add(el.dataset.flipId);
+    updateFlipCounters();
+    updateStats();
+  };
+
+  function updateFlipCounters() {
+    const c2 = ['s2-1','s2-2','s2-3'].filter(id => state.flippedIds.has(id)).length;
+    const e2 = document.getElementById('s2FlipCount');
+    if (e2) e2.textContent = `已翻閱 ${c2} / 3 張`;
+    const c4 = ['s4-1','s4-2','s4-3'].filter(id => state.flippedIds.has(id)).length;
+    const e4 = document.getElementById('s4FlipCount');
+    if (e4) e4.textContent = `已翻閱 ${c4} / 3 張`;
+  }
+
+  // ==================== SLIDE 3 BRANCHING SCENARIO ====================
+  const s3Data = {
+    heavy: {
+      lbl: '限制前每天滑美妝、探店與中國創作者日常（U1=5）',
+      q: '2025/12 限制實施後你較少開啟小紅書；但現在填寫問卷時，你對「中國人民、文化與生活、中國政府」的感受如何？',
+      opts: [
+        { t: '文化生活高好感、人民普通、政府低好感', d: '覺得中國飲食美妝很有趣，但對政府政策與軍演仍高度戒備。',
+          diag: '這正是最新修訂稿將好感拆為「人民、文化生活、政府」三個平行中介的核心原因！若只問「對中國整體好感」，這三種截然不同的態度將混雜抵銷（Wang & Cheng, 2017）。' },
+        { t: '三者整體印象都比沒看前柔和', d: '累積看過許多城市日常與便利生活後，對安全與經貿威脅的警覺感似乎也較低。',
+          diag: '符合「涵化理論（累積接觸）→ 線上判斷留存評價 → 情感捷思降低威脅評估」之預期路徑（Shrum et al., 2011；Finucane et al., 2000），可由 H1、H2a/b、H3a/b 正式檢驗。' }
+      ]
+    },
+    light: {
+      lbl: '限制前偶爾查旅遊與購物攻略（U1=3）',
+      q: '你並不常追蹤特定中國創作者，大多搜尋實用攻略；但有時仍會刷到中國城市街景，你對三類對象的評價接近？',
+      opts: [
+        { t: '對文化與生活略有好感，但對政府與安全評價獨立', d: '覺得實用資訊好用，不過兩岸安全與經濟威脅還是看新聞判斷。',
+          diag: '此反應說明「生活好感」與「安全戒心」可能並存；同時呼應單純曝光效果（Zajonc, 1968）與控制「國防兩岸新聞接觸（C6）」的必要性。' },
+        { t: '幾乎沒有形成明顯好感或變化', d: '工具用完就關，對中國人民、文化或政府印象與原本差不多。',
+          diag: '呼應 Hermann et al.（2023）社群涵化統合分析的發現：整體效果量通常不大（.123），且測量一般平台使用與特定內容接觸（X4/X5）的關聯可能有所差異。' }
+      ]
+    },
+    none: {
+      lbl: '限制前後都從未用過小紅書（U1=1, X1=1）',
+      q: '雖然不用小紅書，但仍會看 YouTube、新聞或其他社群媒體，這組受訪者對本研究有什麼價值？',
+      opts: [
+        { t: '作為接觸變項的低分對照基準', d: '讓模型完整涵蓋「從來沒有」到「幾乎每天」的變異範圍。',
+          diag: '完全正確！同時納入未曾使用者（表 3-3「從未使用組」），可避免接觸變項截斷偏誤，並於補充分析再與「僅限限制前曾使用者」交叉檢核穩健性。' }
+      ]
+    }
+  };
+
+  function renderS3() {
+    const box = document.getElementById('s3StageContent');
+    document.getElementById('s3Crumb1').className = 'crumb ' + (state.s3Step === 1 ? 'active' : 'done');
+    document.getElementById('s3Crumb2').className = 'crumb ' + (state.s3Step === 2 ? 'active' : (state.s3Step > 2 ? 'done' : ''));
+    document.getElementById('s3Crumb3').className = 'crumb ' + (state.s3Step === 3 ? 'active' : '');
+
+    if (state.s3Step === 1) {
+      box.innerHTML = `
+        <div style="font-size:13px; font-weight:700; color:var(--navy);">請選擇一位臺灣青年在 2025/12 限制措施開始前的典型使用經驗：</div>
+        <button class="branch-btn" onclick="pickS3A('heavy')"><strong>A. 重度生活風格瀏覽者（U1 = 5）</strong><span>限制前幾乎每天刷美食、美妝與中國創作者日常 Vlog。</span></button>
+        <button class="branch-btn" onclick="pickS3A('light')"><strong>B. 偶爾查攻略的輕度使用者（U1 = 3）</strong><span>只有旅遊或買保養品前會查一下，很少關注創作者本人。</span></button>
+        <button class="branch-btn" onclick="pickS3A('none')"><strong>C. 從未使用小紅書者（U1 = 1）</strong><span>完全沒裝過小紅書，主要從新聞或其他平臺認識中國。</span></button>
+      `;
+    } else if (state.s3Step === 2) {
+      const d = s3Data[state.s3A];
+      box.innerHTML = `
+        <div class="mini-chip" style="align-self:flex-start; background:var(--bg-tint); color:var(--navy);">角色：${d.lbl}</div>
+        <div style="font-size:13px; font-weight:700; color:var(--navy); line-height:1.45;">${d.q}</div>
+        ${d.opts.map((o, i) => `<button class="branch-btn" onclick="pickS3B(${i})"><strong>${o.t}</strong><span>${o.d}</span></button>`).join('')}
+        <button class="tool-btn" style="align-self:flex-start; margin-top:auto;" onclick="resetS3()">← 返回重選</button>
+      `;
+    } else {
+      const d = s3Data[state.s3A], o = d.opts[state.s3B];
+      box.innerHTML = `
+        <div class="mini-chip" style="align-self:flex-start; background:var(--teal-soft); color:var(--teal);">模擬診斷：${o.t}</div>
+        <div class="card-tint" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:6px;">
+          <strong style="font-size:13px; color:var(--navy);">修訂稿理論與設計對照</strong>
+          <p style="font-size:12.5px; color:var(--navy); line-height:1.58;">${o.diag}</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="tool-btn" onclick="resetS3()">體驗其他分支 ↻</button>
+          <button class="btn-primary" style="padding:6px 13px; font-size:12px;" onclick="goToSlide(3)">進入涵化理論框架 →</button>
+        </div>
+      `;
+    }
+  }
+  window.pickS3A = k => { state.s3A = k; state.s3Step = 2; renderS3(); };
+  window.pickS3B = i => { state.s3B = i; state.s3Step = 3; state.scenarios.s3 = true; renderS3(); updateStats(); };
+  window.resetS3 = () => { state.s3Step = 1; state.s3A = null; state.s3B = null; renderS3(); };
+
+  // ==================== SLIDE 5 MECHANISM SWITCHER ====================
+  const s5Mechs = {
+    mic: '<strong>媒介化跨群體接觸（Park, 2012；Schiappa et al., 2005；Banas et al., 2020）：</strong>從 Allport 接觸假說與 Pettigrew &amp; Tropp（2006；515 項研究）延伸至媒體觀看。Neubaum et al.（2020）顯示瀏覽外群體社群檔案即可改善態度；Banas et al.（2020；79 篇、21,857 人）確認正向接觸降偏見、負向接觸升偏見。但依 Wojcieszak &amp; Azrout（2016）提醒，整體平台頻率不等於人物接觸量，故本機制僅定位為<strong>解釋觀點</strong>。',
+    culture: '<strong>跨境文化產品與軟性宣傳（Chen, 2025；Liang &amp; McNamee, 2026）：</strong>Chen（2025）跨國調查發現較常接觸外國影視文化產品者，對該國影響力評價較正面；Liang &amp; McNamee（2026）實驗顯示外國或中國創作者講述中國生活自由安全感之「軟性宣傳」影片，使美國受試者部分評價較正面且威脅感知較低，但整體好感差異未達顯著。',
+    mere: '<strong>單純曝光效果（Mere Exposure Effect，Zajonc, 1968）：</strong>補充說明日常滑動平台時，<strong>即便未涉及特定人物或刻意說服訊息</strong>，單純反覆接觸與中國相關之城市街景、商品或流行文化符號，亦可能伴隨較正面的評價傾向。'
+  };
+  window.selectMech = function(k, btn) {
+    document.querySelectorAll('#s5MechTabs .pill-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('s5MechBody').innerHTML = s5Mechs[k];
+  };
+
+  // ==================== SLIDE 7 THREAT TABS ====================
+  window.setS7Threat = function(k, btn) {
+    document.querySelectorAll('#s7ThreatTabs .pill-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const el = document.getElementById('s7ThreatDesc');
+    if (k === 'real') el.textContent = '指向群體權力、資源與一般福祉之具體損害；本研究聚焦臺灣整體利益，不測量個人受害可能性。';
+    else if (k === 'sym') el.textContent = '指向宗教、價值、信念體系或世界觀受挑戰；因兩類威脅成因與反應不同，本修訂稿聚焦現實性安全與經濟利益，不納入象徵性威脅。';
+    else el.textContent = 'Riek et al.（2006）整合 95 個研究樣本發現現實性威脅與負面外群體態度呈正向關聯，惟多屬相關設計，無法確立先後因果。';
+  };
+
+  // ==================== QUIZZES ====================
+  const quizFb = {
+    q1: {
+      ok: '完全正確！修訂稿第二章第三節明確指出：媒介化接觸的分析單位是「對外群體人物的接觸」，但本研究主要自變項 U1 是整體平台觀看頻率，且未直接測人物接觸或擬社會連結，因此謹慎將其定位為解釋觀點而非直接檢驗對象。',
+      err: '請注意層次差異：整體小紅書觀看頻率（U1）混含大量商品攻略與日常內容，不等於直接測量對中國人物的接觸數量，故修訂稿將媒介化接觸定位為「解釋觀點」。'
+    },
+    q2: {
+      ok: '答對了！三個平行中介同時放入 PROCESS Model 4 後，可進一步執行 pairwise contrasts（Hayes, 2022），檢視兩條特定間接效果的差值 95% 拔靴信賴區間是否不含 0，藉此判斷人民、文化生活或政府何者的中介連結較大。',
+      err: '提示：三類好感不合併為總分，而是作為三個平行中介同時估計；pairwise contrasts 旨在比較三條特定間接效果的大小差異。'
+    },
+    q3: {
+      ok: '精準掌握！論文第 99–100 頁明訂：若 EFA 顯示人民（M1–M3）與文化生活（M4–M6）無法區分，將合併為「對中國社會的好感」改以兩個平行中介估計；但軍事與經濟威脅若無法區分，則不自行合併總分，避免違背理論界線。',
+      err: '請留意第三章第五節的嚴謹預設規則：人民與文化生活若無法區分可合併為「對中國社會的好感」，但軍事與經濟威脅不可自行合併為總分。'
+    }
+  };
+  window.answerQuiz = function(qid, idx, isCorrect, btn) {
+    const box = btn.closest('.quiz-box');
+    box.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = document.getElementById('fb-' + qid);
+    fb.className = 'quiz-feedback show ' + (isCorrect ? 'ok' : 'err');
+    fb.innerHTML = `<strong>${isCorrect ? '✓ 正確！' : '✕ 再確認：'}</strong> ${isCorrect ? quizFb[qid].ok : quizFb[qid].err}`;
+    state.quizzes[qid] = isCorrect;
+    updateStats();
+  };
+
+  // ==================== SLIDE 8 PARALLEL MEDIATION SIMULATOR ====================
+  window.updateS8 = function(touched = true) {
+    if (touched) state.chartsTouched.add('s8');
+    const u1 = parseFloat(document.getElementById('rU1').value);
+    const a1 = parseFloat(document.getElementById('rA1').value);
+    const a2 = parseFloat(document.getElementById('rA2').value);
+    const a3 = parseFloat(document.getElementById('rA3').value);
+    const b3 = parseFloat(document.getElementById('rB3').value);
+    const b1 = -0.20, b2 = -0.20;
+
+    document.getElementById('oU1').textContent = u1.toFixed(1);
+    document.getElementById('oA1').textContent = '+' + a1.toFixed(2);
+    document.getElementById('oA2').textContent = '+' + a2.toFixed(2);
+    document.getElementById('oA3').textContent = '+' + a3.toFixed(2);
+    document.getElementById('oB3').textContent = b3.toFixed(2);
+
+    const clamp6 = v => Math.min(6, Math.max(1, v));
+    const m1 = clamp6(2.8 + a1 * (u1 - 1));
+    const m2 = clamp6(2.9 + a2 * (u1 - 1));
+    const m3 = clamp6(2.0 + a3 * (u1 - 1));
+    const ya = clamp6(5.35 + b1 * (m1 - 2.8) + b2 * (m2 - 2.9) + b3 * (m3 - 2.0));
+    const yb = clamp6(4.95 + (b1 - 0.05) * (m1 - 2.8) + (b2 - 0.08) * (m2 - 2.9) + (b3 * 0.85) * (m3 - 2.0));
+
+    document.getElementById('figU1').textContent = `U1 = ${u1.toFixed(1)} / 5`;
+    document.getElementById('figM1').textContent = `M1–M3 = ${m1.toFixed(2)}`;
+    document.getElementById('figM2').textContent = `M4–M6 = ${m2.toFixed(2)}`;
+    document.getElementById('figM3').textContent = `M7–M9 = ${m3.toFixed(2)}`;
+    document.getElementById('figYa').textContent = `Ya1–Ya3 = ${ya.toFixed(2)}`;
+    document.getElementById('figYb').textContent = `Yb1–Yb3 = ${yb.toFixed(2)}`;
+
+    document.getElementById('pA1').setAttribute('stroke-width', (1.2 + a1 * 4.2).toFixed(1));
+    document.getElementById('pA2').setAttribute('stroke-width', (1.2 + a2 * 4.2).toFixed(1));
+    document.getElementById('pA3').setAttribute('stroke-width', (1.2 + a3 * 4.2).toFixed(1));
+    document.getElementById('pB3').setAttribute('stroke-width', (1.2 + Math.abs(b3) * 3.8).toFixed(1));
+
+    const ind1 = a1 * b1, ind2 = a2 * b2, ind3 = a3 * b3;
+    const setBar = (bid, tid, val) => {
+      const w = Math.min(96, Math.abs(val) * 260);
+      document.getElementById(bid).setAttribute('x', (175 - w).toFixed(1));
+      document.getElementById(bid).setAttribute('width', Math.max(2, w).toFixed(1));
+      document.getElementById(tid).textContent = val.toFixed(3);
+    };
+    setBar('bInd1', 'tInd1', ind1);
+    setBar('bInd2', 'tInd2', ind2);
+    setBar('bInd3', 'tInd3', ind3);
+    if (touched) updateStats();
+  };
+
+  function setS8Sliders(u1, a1, a2, a3, b3) {
+    document.getElementById('rU1').value = u1;
+    document.getElementById('rA1').value = a1;
+    document.getElementById('rA2').value = a2;
+    document.getElementById('rA3').value = a3;
+    document.getElementById('rB3').value = b3;
+  }
+
+  window.applyS8Preset = function(p, btn) {
+    document.querySelectorAll('#s8Presets .pill-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (p === 'diff') setS8Sliders(4.0, 0.35, 0.55, 0.15, -0.55);
+    else if (p === 'govDom') setS8Sliders(4.5, 0.25, 0.30, 0.45, -0.65);
+    else setS8Sliders(5.0, 0.45, 0.65, 0.20, -0.30);
+    updateS8(true);
+  };
+
+  // ==================== SLIDE 9 ACCORDION ====================
+  window.toggleHyp = card => card.classList.toggle('open');
+
+  // ==================== SLIDE 10 QUESTIONNAIRE & TABLE 3-3 SIM ====================
+  function highlightTable33(key) {
+    ['never','stopped','cont','post'].forEach(k => {
+      document.getElementById('grpRow-' + k).classList.toggle('hl', k === key);
+    });
+  }
+
+  function renderS10Sim() {
+    const area = document.getElementById('s10SimArea');
+    const b1 = document.getElementById('s10B1'), b2 = document.getElementById('s10B2'), b3 = document.getElementById('s10B3');
+    const t1 = document.getElementById('s10T1'), t2 = document.getElementById('s10T2'), t3 = document.getElementById('s10T3');
+
+    if (state.s10Step === 1) {
+      b1.style.opacity = '1'; b2.style.opacity = '0.45'; b3.style.opacity = '0.45';
+      t1.textContent = '請選填答者條件'; t2.textContent = '等待中'; t3.textContent = '等待中';
+      highlightTable33(null);
+      area.innerHTML = `
+        <div style="font-size:12.5px; font-weight:700; color:var(--navy);">步驟 1（A1 &amp; A2）：是否為 18–29 歲且「目前居住於臺灣」？</div>
+        <button class="branch-btn" onclick="s10PickElig(true)"><strong>符合資格（現居臺灣 18–29 歲青年）</strong><span>進入小紅書限制前與近期使用題組。</span></button>
+        <button class="branch-btn" onclick="s10PickElig(false)"><strong>海外留學生 / 年齡不符</strong><span>依研究範圍限定（需受臺灣連線限制為前提），結束問卷。</span></button>
+      `;
+    } else if (state.s10Step === 'reject') {
+      b1.style.opacity = '1'; b2.style.opacity = '0.3'; b3.style.opacity = '0.3';
+      t1.textContent = '未符資格 → 結束'; t2.textContent = '終止'; t3.textContent = '終止';
+      area.innerHTML = `
+        <div class="card-accent" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:5px;">
+          <strong style="color:var(--accent); font-size:13px;">依 A2 篩選終止作答</strong>
+          <p style="font-size:12px; color:var(--navy); line-height:1.5;">近三個月題組、X4/X5 探索性分析與表 3-3 分組皆以「受臺灣連線限制」為前提，故不納入國外留學生，並明述於研究限制中。</p>
+        </div>
+        <button class="tool-btn" style="align-self:flex-start;" onclick="resetS10Sim()">重新選擇「符合資格」↻</button>
+      `;
+    } else if (state.s10Step === 2) {
+      b1.style.opacity = '1'; b2.style.opacity = '1'; b3.style.opacity = '0.45';
+      t1.textContent = '✓ 通過 A1 / A2'; t2.textContent = '請選 U1 頻率'; t3.textContent = '等待中';
+      area.innerHTML = `
+        <div style="font-size:12.5px; font-weight:700; color:var(--navy);">步驟 2（U1）：在 2025/12 限制措施開始前半年（2025/6–11），受訪者是否曾觀看小紅書？</div>
+        <button class="branch-btn" onclick="s10PickU1(true)"><strong>曾觀看（很少 ～ 幾乎每天）</strong><span>續答 U2 使用年資（系統不顯示「未曾使用」選項）。</span></button>
+        <button class="branch-btn" onclick="s10PickU1(false)"><strong>從來沒有（U1 = 1）</strong><span>系統自動將 U2 帶入「未曾使用」並略過 U2！</span></button>
+      `;
+    } else if (state.s10Step === 3) {
+      b1.style.opacity = '1'; b2.style.opacity = '1'; b3.style.opacity = '1';
+      t1.textContent = '✓ 通過 A1 / A2';
+      t2.textContent = state.s10U1 ? '✓ 限制前曾用（答 U2）' : '✓ 限制前未用（U2帶入）';
+      t3.textContent = '請選 X1 近三月';
+      area.innerHTML = `
+        <div style="font-size:12.5px; font-weight:700; color:var(--navy);">步驟 3（X1 跳答）：過去三個月（限制期間內），受訪者是否曾觀看小紅書？</div>
+        <button class="branch-btn" onclick="s10PickX1(true)"><strong>曾觀看（X1 ≠ 從來沒有）</strong><span>續答平台內細部題 X2–X8（含 X4 生活娛樂、X5 時事政軍、X6 正負面）。</span></button>
+        <button class="branch-btn" onclick="s10PickX1(false)"><strong>從來沒有（X1 = 1）</strong><span>觸發跳答！略過 X2–X8，直接跳至 X9（平台外接觸）與固定題序態度題。</span></button>
+      `;
+    } else {
+      let key, name, desc;
+      if (!state.s10U1 && !state.s10X1) { key = 'never'; name = '從未使用'; desc = '跳過 U2 與 X2–X8，直接作答 X9、三類好感（M1–M9）、軍事/經濟威脅與背景題。'; }
+      else if (state.s10U1 && !state.s10X1) { key = 'stopped'; name = '曾使用、近三個月未觀看'; desc = '跳過 X2–X8，直接進入 X9 與態度題；注意因刪除 U4，不推論停用是否出於資安顧慮。'; }
+      else if (state.s10U1 && state.s10X1) { key = 'cont'; name = '持續使用'; desc = '完整作答 U1、U2、X1–X9，提供 X4/X5 探索性分析與表 3-3 描述比較資料。'; }
+      else { key = 'post'; name = '限制後才開始使用'; desc = 'U2 自動帶入未曾使用，並續答 X2–X9，完整記錄限制後才接觸平台之少數族群。'; }
+      highlightTable33(key);
+      t3.textContent = '✓ ' + name;
+      area.innerHTML = `
+        <div class="card-tint" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:5px; border-color:var(--teal);">
+          <div style="font-size:12.5px; font-weight:800; color:var(--teal);">系統自動歸類（表 3-3）：【${name}】</div>
+          <p style="font-size:12px; color:var(--navy); line-height:1.52;">${desc}<br><strong>後續固定題序：</strong>人民好感(M1–M3) → 文化生活好感(M4–M6) → 政府好感(M7–M9) → 軍事威脅(Ya) → 經濟威脅(Yb)。</p>
+        </div>
+        <button class="tool-btn" style="align-self:flex-start;" onclick="resetS10Sim()">模擬另一種使用歷程 ↻</button>
+      `;
+    }
+  }
+  window.s10PickElig = ok => { state.s10Step = ok ? 2 : 'reject'; renderS10Sim(); };
+  window.s10PickU1 = v => { state.s10U1 = v; state.s10Step = 3; renderS10Sim(); };
+  window.s10PickX1 = v => { state.s10X1 = v; state.s10Step = 4; state.scenarios.s10 = true; renderS10Sim(); updateStats(); };
+  window.resetS10Sim = () => { state.s10Step = 1; state.s10U1 = null; state.s10X1 = null; renderS10Sim(); };
+
+  // ==================== SLIDE 11 CONTACT PROFILE CHART ====================
+  const s11Profiles = {
+    cont: { v: [5, 4, 4, 5, 2], note: '<strong>持續重度生活型：</strong>限制前即高頻使用（U1=5），近三個月仍持續接觸中國生活娛樂內容（X4=5），時事政軍接觸低（X5=2）。' },
+    stop: { v: [4, 4, 1, 0, 0], note: '<strong>限制後停用型：</strong>限制前頻繁使用（U1=4、年資 2–3 年），但近三個月未觀看（X1=1），故跳過 X4/X5；以 U1 仍可納入主模型檢驗！' },
+    pol:  { v: [4, 3, 4, 3, 5], note: '<strong>時事關注型：</strong>除生活內容外，近三個月頻繁觀看中國時事、政治或軍事內容（X5=5），可透過探索性分析比較 X4 與 X5 的態度關聯差異。' },
+    never:{ v: [1, 1, 1, 0, 0], note: '<strong>從未使用者：</strong>U1=1、U2 自動帶入未曾使用、X1=1 且跳過 X4/X5，保留作為主模型接觸光譜的最低端對照。' }
+  };
+  window.setS11Profile = function(k, btn) {
+    state.chartsTouched.add('s11');
+    document.querySelectorAll('#s11Tabs .pill-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = s11Profiles[k];
+    const ids = ['U1','U2','X1','X4','X5'];
+    p.v.forEach((val, idx) => {
+      const w = val === 0 ? 6 : (val - 1) * 52 + 12;
+      document.getElementById('pb' + ids[idx]).setAttribute('width', w);
+      document.getElementById('pv' + ids[idx]).setAttribute('x', 100 + w);
+      document.getElementById('pv' + ids[idx]).textContent = val === 0 ? '跳答' : String(val);
+    });
+    document.getElementById('s11Note').innerHTML = p.note;
+    updateStats();
+  };
+
+  // ==================== SLIDE 12 6-POINT SCALE & PROFILE CHART ====================
+  function buildS12Controls() {
+    const colorMap = { m1: '', m2: 'indigo', m3: 'amber', ya1: 'red', ya3: 'red', yb1: 'teal', yb3: 'teal' };
+    document.querySelectorAll('#stage .slide:nth-child(12) .likert-btns').forEach(box => {
+      const g = box.dataset.g;
+      box.innerHTML = '';
+      for (let v = 1; v <= 6; v++) {
+        const b = document.createElement('button');
+        b.className = 'likert-btn' + (state.s12[g] === v ? (' active ' + colorMap[g]) : '');
+        b.textContent = v;
+        b.onclick = () => {
+          state.s12[g] = v;
+          state.chartsTouched.add('s12');
+          buildS12Controls();
+          updateS12Chart();
+          updateStats();
+        };
+        box.appendChild(b);
+      }
+    });
+  }
+
+  function updateS12Chart() {
+    const m1 = state.s12.m1, m2 = state.s12.m2, m3 = state.s12.m3;
+    const ya = (state.s12.ya1 * 2 + state.s12.ya3) / 3;
+    const yb = (state.s12.yb1 * 2 + state.s12.yb3) / 3;
+    const draw = (bid, tid, val) => {
+      const w = Math.max(8, ((val - 1) / 5) * 210);
+      document.getElementById(bid).setAttribute('width', w.toFixed(1));
+      document.getElementById(tid).setAttribute('x', (98 + w).toFixed(1));
+      document.getElementById(tid).textContent = val.toFixed(1);
+    };
+    draw('gbM1', 'gtM1', m1);
+    draw('gbM2', 'gtM2', m2);
+    draw('gbM3', 'gtM3', m3);
+    draw('gbYa', 'gtYa', ya);
+    draw('gbYb', 'gtYb', yb);
+
+    const ins = document.getElementById('s12Insight');
+    if (m2 >= 4.5 && m3 <= 2.5 && ya >= 4.5) {
+      ins.innerHTML = `<strong>典型分化型態：</strong>文化與生活好感（${m2.toFixed(1)}）高於中點 3.5，但政府好感低（${m3.toFixed(1)}）且軍事威脅高（${ya.toFixed(1)}），具體呈現拆分為三類平行中介的必要性！`;
+    } else if (Math.abs(ya - yb) >= 1.2) {
+      ins.innerHTML = `<strong>兩類威脅顯著分離（差距 ${Math.abs(ya - yb).toFixed(1)} 分）：</strong>軍事與經濟威脅感知並不一致，驗證分開計分且不合併總分的設計價值。`;
+    } else {
+      ins.innerHTML = `<strong>六點無中點設計：</strong>理論中點為 3.5，迫使受訪者表達偏正向（4–6）或偏負向（1–3）傾向；預試時將檢核分數是否過度集中於 3 與 4。`;
+    }
+  }
+
+  // ==================== SLIDE 14 BOOTSTRAP CI FOREST PLOT ====================
+  const s14Modes = {
+    ya: {
+      l: ['經由人民', '經由文化生活', '經由中國政府'],
+      r1: [185, 223, 262, '95% CI [−0.13, −0.02]'],
+      r2: [145, 188, 232, '95% CI [−0.19, −0.06]'],
+      r3: [118, 161, 205, '95% CI [−0.23, −0.10]'],
+      note: '<strong>主模型（軍事威脅 Ya）：</strong>PROCESS Model 4 同時放入三類平行中介，各別估計特定間接效果；95% CI 不包含 0 且為負即支持 H3a（不以總效果顯著為前提，Hayes, 2009）。'
+    },
+    yb: {
+      l: ['經由人民', '經由文化生活', '經由中國政府'],
+      r1: [172, 212, 252, '95% CI [−0.15, −0.03]'],
+      r2: [122, 168, 214, '95% CI [−0.22, −0.08]'],
+      r3: [138, 182, 226, '95% CI [−0.20, −0.07]'],
+      note: '<strong>主模型（經濟威脅 Yb）：</strong>以經濟威脅為依變項獨立估計一次；透過與軍事模型並列，可觀察文化生活與政府好感在兩類威脅中的中介強度是否不同。'
+    },
+    contrast: {
+      l: ['政府 − 人民', '文化 − 人民', '政府 − 文化'],
+      r1: [128, 178, 228, '差值 CI [−0.18, −0.04]*'],
+      r2: [195, 245, 295, '差值 CI [−0.10, +0.02]'],
+      r3: [188, 236, 286, '差值 CI [−0.11, +0.01]'],
+      note: '<strong>兩兩比較（Pairwise Contrasts，Hayes, 2022）：</strong>若兩條間接效果差值的 95% 拔靴 CI 不含 0（如第一列），代表兩條路徑大小顯著不同，藉此辨識哪類好感中介較大（不另立假設）。'
+    },
+    supp: {
+      l: ['改用 X1 / 納 U2', '限 U1 曾使用者', '控抖音/微博/B站'],
+      r1: [162, 208, 254, '95% CI [−0.16, −0.03]'],
+      r2: [148, 194, 240, '95% CI [−0.18, −0.05]'],
+      r3: [178, 224, 270, '95% CI [−0.14, −0.01]'],
+      note: '<strong>補充與探索性分析：</strong>以 X1 取代 U1、納入 U2、限限制前曾使用者、同時控制 C9–C11 其他中資平台，並另以 X4、X5 取代 U1 進行探索性分析，確保主要結果穩健。'
+    }
+  };
+  window.setS14Mode = function(k, btn) {
+    state.chartsTouched.add('s14');
+    document.querySelectorAll('#s14Tabs .pill-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const m = s14Modes[k];
+    [1, 2, 3].forEach((n, idx) => {
+      const r = m['r' + n];
+      document.getElementById(`ciL${n}Lbl`).textContent = m.l[idx];
+      document.getElementById(`ciL${n}`).setAttribute('x1', r[0]);
+      document.getElementById(`ciL${n}`).setAttribute('x2', r[2]);
+      document.getElementById(`ciD${n}`).setAttribute('cx', r[1]);
+      document.getElementById(`ciT${n}`).setAttribute('x', r[1]);
+      document.getElementById(`ciT${n}`).textContent = r[3];
+    });
+    document.getElementById('s14Note').innerHTML = m.note;
+    updateStats();
+  };
+
+  // ==================== SLIDE 16 REFERENCE FILTER + SEARCH ====================
+  window.setRefCat = function(cat, btn) {
+    activeRefCat = cat;
+    document.querySelectorAll('#refFilterTabs .pill-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyRefFilters();
+  };
+
+  window.applyRefFilters = function() {
+    const q = document.getElementById('refSearch').value.trim().toLowerCase();
+    document.querySelectorAll('#refList .ref-item').forEach(item => {
+      const cats = item.dataset.cat.split(' ');
+      const catOk = activeRefCat === 'all' || cats.includes(activeRefCat);
+      const qOk = !q || item.textContent.toLowerCase().includes(q);
+      item.classList.toggle('hidden', !(catOk && qOk));
+    });
+  };
+
+  // ==================== STATS & RESET ====================
+  function updateStats() {
+    document.getElementById('statFlips').textContent = `${state.flippedIds.size} / 13`;
+    const qOk = Object.values(state.quizzes).filter(v => v === true).length;
+    document.getElementById('statQuiz').textContent = `${qOk} / 3`;
+    const sc = (state.scenarios.s3 ? 1 : 0) + (state.scenarios.s10 ? 1 : 0);
+    document.getElementById('statScenario').textContent = `${sc} / 2`;
+    document.getElementById('statCharts').textContent = `${state.chartsTouched.size} / 4`;
+  }
+
+  function resetCurrentSlide() {
+    const s = slides[current];
+    s.querySelectorAll('.flip-card').forEach(c => {
+      c.classList.remove('flipped');
+      state.flippedIds.delete(c.dataset.flipId);
+    });
+    s.querySelectorAll('.hyp-card').forEach(c => c.classList.remove('open'));
+    s.querySelectorAll('.quiz-box').forEach(qb => {
+      const qid = qb.dataset.quizId;
+      state.quizzes[qid] = null;
+      qb.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      const fb = document.getElementById('fb-' + qid);
+      if (fb) fb.className = 'quiz-feedback';
+    });
+    if (current === 2) { state.scenarios.s3 = false; resetS3(); }
+    if (current === 4) { const f = document.querySelector('#s5MechTabs .pill-tab'); if (f) selectMech('mic', f); }
+    if (current === 6) { const f = document.querySelector('#s7ThreatTabs .pill-tab'); if (f) setS7Threat('real', f); }
+    if (current === 7) {
+      state.chartsTouched.delete('s8');
+      const f = document.querySelector('#s8Presets .pill-tab');
+      if (f) { document.querySelectorAll('#s8Presets .pill-tab').forEach(b => b.classList.remove('active')); f.classList.add('active'); }
+      setS8Sliders(4.0, 0.35, 0.55, 0.15, -0.55);
+      updateS8(false);
+    }
+    if (current === 9) { state.scenarios.s10 = false; resetS10Sim(); }
+    if (current === 10) {
+      const f = document.querySelector('#s11Tabs .pill-tab');
+      if (f) setS11Profile('cont', f);
+      state.chartsTouched.delete('s11');
+    }
+    if (current === 11) {
+      state.chartsTouched.delete('s12');
+      state.s12 = { m1: 4, m2: 5, m3: 2, ya1: 5, ya3: 6, yb1: 4, yb3: 5 };
+      buildS12Controls(); updateS12Chart();
+    }
+    if (current === 13) {
+      const f = document.querySelector('#s14Tabs .pill-tab');
+      if (f) setS14Mode('ya', f);
+      state.chartsTouched.delete('s14');
+    }
+    if (current === 15) {
+      document.getElementById('refSearch').value = '';
+      const f = document.querySelector('#refFilterTabs .pill-tab');
+      if (f) setRefCat('all', f);
+    }
+    updateFlipCounters(); updateStats(); renderToc();
+    showToast('已重置本頁互動');
+  }
+
+  window.resetAllInteractions = function() {
+    state.flippedIds.clear();
+    state.quizzes = { q1: null, q2: null, q3: null };
+    state.scenarios = { s3: false, s10: false };
+    state.chartsTouched.clear();
+    state.s12 = { m1: 4, m2: 5, m3: 2, ya1: 5, ya3: 6, yb1: 4, yb3: 5 };
+
+    document.querySelectorAll('.flip-card').forEach(c => c.classList.remove('flipped'));
+    document.querySelectorAll('.hyp-card').forEach(c => c.classList.remove('open'));
+    document.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+    document.querySelectorAll('.quiz-feedback').forEach(fb => fb.className = 'quiz-feedback');
+    document.getElementById('refSearch').value = '';
+
+    resetS3();
+    resetS10Sim();
+    selectMech('mic', document.querySelector('#s5MechTabs .pill-tab'));
+    setS7Threat('real', document.querySelector('#s7ThreatTabs .pill-tab'));
+    setS8Sliders(4.0, 0.35, 0.55, 0.15, -0.55);
+    updateS8(false);
+    setS11Profile('cont', document.querySelector('#s11Tabs .pill-tab'));
+    buildS12Controls(); updateS12Chart();
+    setS14Mode('ya', document.querySelector('#s14Tabs .pill-tab'));
+    setRefCat('all', document.querySelector('#refFilterTabs .pill-tab'));
+    state.chartsTouched.clear();
+
+    updateFlipCounters(); updateStats(); renderToc();
+    goToSlide(0);
+    showToast('已重置全部互動紀錄並返回首頁');
+  };
+
+  document.getElementById('btnResetSlide').onclick = resetCurrentSlide;
+  document.getElementById('btnResetAll').onclick = resetAllInteractions;
+
+  // Init
+  buildNavigation();
+  renderS3();
+  selectMech('mic', document.querySelector('#s5MechTabs .pill-tab'));
+  updateS8(false);
+  renderS10Sim();
+  buildS12Controls();
+  updateS12Chart();
+  updateFlipCounters();
+  updateStats();
+})();
+</script>
+</body>
+</html>

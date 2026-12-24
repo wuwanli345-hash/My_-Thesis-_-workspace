@@ -300,6 +300,7 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             q = args.get("query", "")
             sy = args.get("start_year", 2022)
             mc = args.get("max_candidates", 10)
+            eqf = args.get("enable_quality_filter", True)
             log = capture_output(search_candidate_papers, q, max_candidates=mc, start_year=sy, enable_quality_filter=eqf)
             target_seq = None
             m_seq = re.search(r"candidate_papers_(\d+)\.md", log)
@@ -379,7 +380,12 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             }
 
         elif tool_name == "build_paper_index":
-            res = build_index_data()
+            try:
+                import SCRIPTS.paper_retriever_mcp as _prm
+                _bid = _prm.build_index_data
+            except Exception:
+                _bid = build_index_data
+            res = _bid()
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
@@ -389,7 +395,12 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         elif tool_name == "search_paper_chunks":
             query = args.get("query", "")
             top_k = args.get("top_k", 3)
-            hits = search_index_data(query, top_k)
+            try:
+                import SCRIPTS.paper_retriever_mcp as _prm
+                _sid = _prm.search_index_data
+            except Exception:
+                _sid = search_index_data
+            hits = _sid(query, top_k)
             if not hits:
                 formatted_text = f"未在本地文獻庫中找到與『{query}』直接相關的段落。"
             else:
@@ -469,7 +480,12 @@ def main():
             batch_val = sys.argv[2] if len(sys.argv) > 2 else ""
             convert_batch_or_all(batch_val)
         elif cmd == "build" or cmd == "index":
-            res = build_index_data()
+            try:
+                import SCRIPTS.paper_retriever_mcp as _prm
+                _bid = _prm.build_index_data
+            except Exception:
+                _bid = build_index_data
+            res = _bid()
             print(json.dumps(res, ensure_ascii=False, indent=2))
         elif cmd == "query" or cmd == "search_chunks":
             q = sys.argv[2] if len(sys.argv) > 2 else "scaffolding"

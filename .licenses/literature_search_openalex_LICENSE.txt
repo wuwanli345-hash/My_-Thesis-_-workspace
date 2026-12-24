@@ -1,0 +1,4 @@
+﻿Notice: OpenAlex Data Usage and Paper Licenses
+Recorded at: 2026-10-15T14:43:00+08:00
+Please review the OpenAlex terms of service at https://developers.openalex.org/
+Always check the individual license of each paper retrieved via OpenAlex for any reuse, sharing, or modification restrictions.

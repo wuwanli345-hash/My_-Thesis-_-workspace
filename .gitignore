@@ -1,0 +1,19 @@
+# Academic Research Workspace - Git Ignore
+01_papers/raw_pdf/
+01_papers/inbox/
+01_PAPERS/raw_pdf/
+01_PAPERS/inbox/
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+*.class
+.venvs/
+env/
+venv/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
